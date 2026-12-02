@@ -1,0 +1,3525 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mikroökonomie Labor – Interaktive Lern- und Lehrplattform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN-TOKENS & FARBPALETTE (HOHER KONTRAST, LEHR- & LERNFREUNDLICH)
+       ========================================================================= */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f7;
+      --bg-accent-soft: #eff6ff;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --demand-color: #2563eb;
+      --supply-color: #0d9488;
+      --mr-color: #7c3aed;
+      --cs-fill: rgba(37, 99, 235, 0.16);
+      --ps-fill: rgba(13, 148, 136, 0.16);
+      --dwl-fill: rgba(220, 38, 38, 0.22);
+      --dwl-stroke: #dc2626;
+      --ext-color: #d97706;
+      --success-color: #15803d;
+      --success-soft: #dcfce7;
+      --warning-soft: #fef3c7;
+      --error-soft: #fee2e2;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.09);
+
+      --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      --transition-smooth: 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       KOPFBEREICH & SZENARIO-NAVIGATION
+       ========================================================================= */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 22px 12px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #1d4ed8, #0d9488);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-lecturer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-lecturer:hover {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .btn-lecturer[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Szenario-Tabs */
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .scenario-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 11px 14px;
+      min-height: 58px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .scenario-tab:hover {
+      border-color: #93c5fd;
+      background: #f8faff;
+    }
+
+    .scenario-tab[aria-selected="true"] {
+      background: var(--bg-accent-soft);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.15);
+    }
+
+    .scenario-tab.quiz-tab[aria-selected="true"] {
+      background: #f3e8ff;
+      border-color: #7c3aed;
+      box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.18);
+    }
+
+    .scenario-tab-num {
+      font-size: 0.72rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .scenario-tab.quiz-tab .scenario-tab-num {
+      color: #7c3aed;
+    }
+
+    .scenario-tab-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       DOZENTEN-PANEL (SCHOCK-PRESETS, DISKUSSIONSIMPULSE & LÖSUNGSANZEIGE)
+       ========================================================================= */
+    .lecturer-panel {
+      display: none;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .lecturer-panel.is-open {
+      display: block;
+    }
+
+    .lecturer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 22px 18px;
+    }
+
+    .presets-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .preset-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: #ede9fe;
+      border-color: #7c3aed;
+      color: #4c1d95;
+    }
+
+    .prompts-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .prompts-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .prompts-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .prompts-box li + li {
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       HAUPTLAYOUT & KARTEN
+       ========================================================================= */
+    .main-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 22px 36px;
+    }
+
+    .scenario-intro {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scenario-intro h2 {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .scenario-intro p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 820px;
+    }
+
+    .formula-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 385px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 750;
+      color: var(--text-main);
+    }
+
+    .card-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       PARAMETER-REGLER & KENNZAHLEN (LINKE SPALTE)
+       ========================================================================= */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-item {
+      background: #f9fbfe;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .control-item.is-highlighted {
+      border-color: #93c5fd;
+      background: #f4f8ff;
+    }
+
+    .control-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .control-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .control-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--bg-accent-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .control-help {
+      margin: 0 0 8px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .segmented-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .segmented-group.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seg-btn {
+      padding: 8px 8px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .seg-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Kennzahlen-Kacheln */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 650;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+      display: block;
+    }
+
+    /* =========================================================================
+       RECHTE SPALTE: GRAPH, BILDLICHE SZENE & ERKLÄRUNG
+       ========================================================================= */
+    .feedback-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .visual-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 315px;
+      border-radius: var(--radius-md);
+      background: #fcfdff;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .chart-wrapper canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Bildliche Szene (SVG) */
+    .scene-stage-wrap {
+      width: 100%;
+      height: 315px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 62%, #ecfdf5 100%);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene-stage-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scene-caption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Ökonomische Erklärung */
+    .explanation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .exp-box {
+      background: #f9fbfe;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+
+    .exp-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      font-weight: 750;
+      color: var(--text-main);
+    }
+
+    .exp-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .exp-alert {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--bg-accent-soft);
+      color: var(--text-main);
+      border-left: 4px solid var(--primary);
+    }
+
+    .exp-alert.warning {
+      background: #fef2f2;
+      border-left-color: var(--dwl-stroke);
+    }
+
+    /* =========================================================================
+       PRAXISAUFGABEN IM AKTIVEN SZENARIO
+       ========================================================================= */
+    .tasks-section {
+      margin-top: 20px;
+    }
+
+    .progress-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .task-card {
+      background: #f9fbfe;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .task-card.is-solved {
+      background: #f6fef9;
+      border-color: #86efac;
+    }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .diff-badge {
+      font-size: 0.72rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .diff-badge.grundlagen {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .diff-badge.analyse {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .diff-badge.transfer {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .task-status-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--success-color);
+    }
+
+    .task-title {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 750;
+      color: var(--text-main);
+    }
+
+    .task-prompt {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .task-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .task-choice-btn {
+      text-align: left;
+      padding: 8px 10px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .task-choice-btn[aria-pressed="true"] {
+      background: var(--bg-accent-soft);
+      border-color: var(--primary);
+      color: #1e3a8a;
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary-sm {
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+
+    .btn-primary-sm:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary-sm {
+      padding: 8px 11px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary-sm:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .task-feedback {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .task-feedback.success {
+      background: var(--success-soft);
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .task-feedback.hint {
+      background: var(--warning-soft);
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+
+    .task-feedback.solution {
+      background: var(--bg-accent-soft);
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+
+    /* =========================================================================
+       SELBSTTEST-QUIZ BEREICH
+       ========================================================================= */
+    .quiz-container {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quiz-container.is-active {
+      display: flex;
+    }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #ffffff;
+    }
+
+    .quiz-question-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-q-topic {
+      font-size: 0.76rem;
+      font-weight: 750;
+      color: #6d28d9;
+      background: #f3e8ff;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .quiz-q-text {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: #f9fbfe;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: #7c3aed;
+      background: #faf5ff;
+    }
+
+    .quiz-option-btn.correct {
+      background: var(--success-soft);
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .quiz-option-btn.incorrect {
+      background: var(--error-soft);
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .quiz-explanation {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border-left: 4px solid #7c3aed;
+      font-size: 0.89rem;
+      color: var(--text-main);
+    }
+
+    .quiz-summary-card {
+      background: var(--bg-surface);
+      border: 1.5px solid #c4b5fd;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .breakdown-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    /* Sanfte SVG-Animationen */
+    .svg-smooth {
+      transition: transform var(--transition-smooth), opacity var(--transition-smooth), fill var(--transition-smooth);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1120px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-pair {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      }
+
+      .tasks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .scenario-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .visual-pair,
+      .explanation-grid,
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner,
+      .main-container,
+      .lecturer-inner {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .scenario-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-wrapper,
+      .scene-stage-wrap {
+        height: 270px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- KOPFBEREICH & SZENARIO-AUSWAHL -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-icon" aria-hidden="true">μ</div>
+          <div>
+            <h1 class="brand-title">Mikroökonomie Labor</h1>
+            <p class="brand-subtitle">Interaktive Simulation mit Marktgraph, Bildszene, Erklärung, Aufgaben &amp; Quiz</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="lecturerToggleBtn"
+            class="btn-lecturer"
+            aria-pressed="false"
+            aria-controls="lecturerPanel"
+          >
+            <span>🎓</span>
+            <span>Dozenten-Ansicht</span>
+          </button>
+
+          <button type="button" id="resetBtn" class="btn-reset" title="Aktuelles Szenario oder Quiz zurücksetzen">
+            <span>↺</span>
+            <span>Zurücksetzen</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Mikroökonomische Szenarien und Selbsttest">
+        <div class="scenario-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            id="tab-supply_demand"
+            class="scenario-tab"
+            aria-selected="true"
+            data-scenario="supply_demand"
+          >
+            <span class="scenario-tab-num">Szenario 1</span>
+            <span class="scenario-tab-title">Angebot, Nachfrage &amp; Preisgrenzen</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-elasticity"
+            class="scenario-tab"
+            aria-selected="false"
+            data-scenario="elasticity"
+          >
+            <span class="scenario-tab-num">Szenario 2</span>
+            <span class="scenario-tab-title">Preiselastizität &amp; Umsatz</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-externalities"
+            class="scenario-tab"
+            aria-selected="false"
+            data-scenario="externalities"
+          >
+            <span class="scenario-tab-num">Szenario 3</span>
+            <span class="scenario-tab-title">Externe Effekte &amp; Wohlfahrt</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-market_power"
+            class="scenario-tab"
+            aria-selected="false"
+            data-scenario="market_power"
+          >
+            <span class="scenario-tab-num">Szenario 4</span>
+            <span class="scenario-tab-title">Marktformen: Konkurrenz vs. Monopol</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-quiz"
+            class="scenario-tab quiz-tab"
+            aria-selected="false"
+            data-scenario="quiz"
+          >
+            <span class="scenario-tab-num">Wissenscheck</span>
+            <span class="scenario-tab-title">Selbsttest-Quiz (12 Fragen)</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ERWEITERBARER DOZENTENBEREICH MIT SCHOCK-PRESETS & DISKUSSIONSFRAGEN -->
+  <section id="lecturerPanel" class="lecturer-panel" aria-label="Dozentenwerkzeuge">
+    <div class="lecturer-inner">
+      <div class="presets-label">Schnell-Schocks für den Unterricht (wechselt automatisch ins passende Szenario):</div>
+      <div class="preset-buttons" role="group" aria-label="Vordefinierte ökonomische Schocks">
+        <button type="button" class="preset-btn" data-preset="harvest_shock">
+          🌾 Ernteschock / Angebotsrückgang
+        </button>
+        <button type="button" class="preset-btn" data-preset="income_boom">
+          📈 Einkommensboom (Nachfrageschub)
+        </button>
+        <button type="button" class="preset-btn" data-preset="price_intervention">
+          🏛️ Mindestpreis / Preisdeckel
+        </button>
+        <button type="button" class="preset-btn" data-preset="pigou_tax">
+          🏭 Pigou-Steuer / Subvention
+        </button>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <button type="button" id="toggleAllSolutionsBtn" class="preset-btn" aria-pressed="false">
+          🔓 Musterlösungen für Aufgaben anzeigen
+        </button>
+      </div>
+
+      <div class="prompts-box">
+        <h4>Diskussionsimpulse für den Kurs zum aktuellen Szenario</h4>
+        <ul id="lecturerPromptsList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAUPTARBEITSBEREICH -->
+  <main class="main-container">
+    <div id="labWorkspace">
+      <section class="scenario-intro" aria-live="polite">
+        <div>
+          <h2 id="scenarioHeading">Angebot &amp; Nachfrage: Marktgleichgewicht &amp; Preisgrenzen</h2>
+          <p id="scenarioDescription">
+            Untersuchen Sie, wie Verschiebungen der Zahlungsbereitschaft (Nachfrage) oder Produktionskosten (Angebot)
+            Gleichgewichtspreis, Gleichgewichtsmenge sowie Konsumenten- und Produzentenrente verändern – und welche
+            Wirkungen Höchst- oder Mindestpreise entfalten.
+          </p>
+        </div>
+        <div class="formula-pill" id="scenarioFormula">P_d(Q) = a − b·Q | P_s(Q) = c + d·Q</div>
+      </section>
+
+      <div class="workspace-grid">
+        <!-- LINKE SPALTE: INTERAKTIVE PARAMETER-REGLER & KENNZAHLEN -->
+        <aside class="card" aria-label="Parametersteuerung und Marktdaten">
+          <div class="card-header">
+            <h3 class="card-title">Parameter einstellen</h3>
+            <span class="card-tag">Echtzeit-Modell</span>
+          </div>
+
+          <div id="controlsContainer" class="controls-stack"></div>
+
+          <div id="kpiContainer" class="kpi-grid" aria-label="Zentrale mikroökonomische Kennzahlen"></div>
+        </aside>
+
+        <!-- RECHTE SPALTE: TRI-MODALES FEEDBACK (GRAPH, BILDLICHE SZENE, ERKLÄRUNG) -->
+        <section class="feedback-stack" aria-label="Graphische, bildliche und textliche Auswertung">
+          <div class="visual-pair">
+            <!-- 1. INTERAKTIVER MARKTGRAPH (CANVAS) -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Marktgraph (P / Q)</h3>
+                <span class="card-tag" id="chartBadge">Gleichgewicht</span>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="marketCanvas" aria-label="Interaktiver mikroökonomischer Graph"></canvas>
+              </div>
+              <div id="chartLegend" class="chart-legend"></div>
+            </div>
+
+            <!-- 2. BILDLICHE VERANSCHAULICHUNG (DYNAMISCHES SVG) -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Bildliche Veranschaulichung</h3>
+                <span class="card-tag" id="sceneBadge">Marktsituation</span>
+              </div>
+              <div class="scene-stage-wrap">
+                <svg id="sceneSvg" viewBox="0 0 420 315" role="img" aria-label="Bildliche Darstellung des aktuellen Marktszenarios"></svg>
+              </div>
+              <div id="sceneCaption" class="scene-caption"></div>
+            </div>
+          </div>
+
+          <!-- 3. DYNAMISCHE ÖKONOMISCHE ERKLÄRUNG -->
+          <div class="card" aria-live="polite">
+            <div class="card-header">
+              <h3 class="card-title">Ökonomische Erklärung &amp; Intuition</h3>
+              <span class="card-tag" id="explanationBadge">Wohlfahrtsanalyse</span>
+            </div>
+
+            <div class="explanation-grid">
+              <div class="exp-box">
+                <h4>Was hat sich verändert?</h4>
+                <p id="expWhatChanged"></p>
+              </div>
+              <div class="exp-box">
+                <h4>Ökonomische Intuition (Warum?)</h4>
+                <p id="expWhy"></p>
+              </div>
+            </div>
+
+            <div id="expAlert" class="exp-alert"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. INTERAKTIVE PRAXISAUFGABEN ZUM AKTIVEN SZENARIO -->
+      <section class="card tasks-section" aria-label="Praxisaufgaben zum Szenario">
+        <div class="card-header">
+          <h3 class="card-title">Praxisaufgaben zum Szenario</h3>
+          <span class="progress-summary-pill" id="taskProgressBadge">0 / 3 gelöst (Gesamt: 0 / 12)</span>
+        </div>
+        <div id="tasksGrid" class="tasks-grid"></div>
+      </section>
+    </div>
+
+    <!-- SELBSTTEST-QUIZ BEREICH -->
+    <section id="quizSection" class="quiz-container" aria-label="Selbsttest-Quiz Mikroökonomie">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" style="font-size: 1.15rem;">Selbsttest-Quiz: Mikroökonomie verstehen &amp; anwenden</h2>
+          <span class="progress-summary-pill" id="quizScoreBadge">Richtig: 0 / 12 (Beantwortet: 0)</span>
+        </div>
+
+        <div class="quiz-toolbar">
+          <div class="quiz-filters" role="group" aria-label="Quiz nach Themenbereich filtern">
+            <button type="button" class="filter-chip" data-quiz-filter="all" aria-pressed="true">Alle Themen (12)</button>
+            <button type="button" class="filter-chip" data-quiz-filter="supply_demand" aria-pressed="false">Angebot &amp; Nachfrage</button>
+            <button type="button" class="filter-chip" data-quiz-filter="elasticity" aria-pressed="false">Elastizität</button>
+            <button type="button" class="filter-chip" data-quiz-filter="externalities" aria-pressed="false">Externalitäten</button>
+            <button type="button" class="filter-chip" data-quiz-filter="market_power" aria-pressed="false">Konkurrenz vs. Monopol</button>
+          </div>
+
+          <div class="task-actions">
+            <button type="button" id="shuffleQuizBtn" class="btn-secondary-sm">🔀 Neu mischen &amp; starten</button>
+            <button type="button" id="retryWrongBtn" class="btn-primary-sm" style="display: none;">🔁 Falsche Fragen wiederholen</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizSummaryBox"></div>
+      <div id="quizQuestionsList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. SZENARIO-DEFINITIONEN, AUSGANGSWERTE & DOZENTEN-PRESETS
+         ===================================================================== */
+      const SCENARIOS = {
+        supply_demand: {
+          id: "supply_demand",
+          title: "Angebot & Nachfrage: Marktgleichgewicht & Preisgrenzen",
+          description:
+            "Untersuchen Sie, wie Verschiebungen der Zahlungsbereitschaft (Nachfrage) oder Produktionskosten (Angebot) Gleichgewichtspreis, Gleichgewichtsmenge sowie Konsumenten- und Produzentenrente verändern – und welche Wirkungen Höchst- oder Mindestpreise entfalten.",
+          formula: "P_d(Q) = a − b·Q  |  P_s(Q) = c + d·Q",
+          defaults: {
+            demandShift: 0,
+            supplyShift: 0,
+            priceControlType: "none",
+            priceControlValue: 45
+          },
+          controls: [
+            {
+              key: "demandShift",
+              type: "range",
+              label: "Nachfrage-Verschiebung",
+              unit: " €",
+              min: -30,
+              max: 30,
+              step: 2,
+              help: "Höhere Zahlungsbereitschaft / Einkommen verschiebt die Nachfrage nach rechts (+€)."
+            },
+            {
+              key: "supplyShift",
+              type: "range",
+              label: "Angebots-Verschiebung (Kosten)",
+              unit: " €",
+              min: -25,
+              max: 25,
+              step: 2,
+              help: "Höhere Produktionskosten verschieben das Angebot nach links (+€ Kosten)."
+            },
+            {
+              key: "priceControlType",
+              type: "segmented",
+              label: "Staatliche Preisintervention",
+              help: "Wählen Sie zwischen freiem Markt, Höchstpreis (Preisdeckel) oder Mindestpreis.",
+              options: [
+                { value: "none", label: "Freier Markt" },
+                { value: "ceiling", label: "Höchstpreis" },
+                { value: "floor", label: "Mindestpreis" }
+              ]
+            },
+            {
+              key: "priceControlValue",
+              type: "range",
+              label: "Festgelegter Grenzpreis (P_Grenze)",
+              unit: " €",
+              min: 15,
+              max: 85,
+              step: 1,
+              help: "Wirkt nur, wenn ein Höchstpreis oder Mindestpreis aktiv ist."
+            }
+          ],
+          prompts: [
+            "Warum führt ein bindender Höchstpreis unterhalb des Gleichgewichtspreises zu Knappheit statt zu niedrigeren Gesamtausgaben aller Käufer?",
+            "Welche Gruppen gewinnen und welche verlieren durch einen bindenden Mindestpreis im Vergleich zum Marktgleichgewicht?",
+            "Wie unterscheidet sich eine Bewegung auf der Kurve von einer Verschiebung der gesamten Kurve?"
+          ]
+        },
+
+        elasticity: {
+          id: "elasticity",
+          title: "Preiselastizität der Nachfrage & Gesamtumsatz",
+          description:
+            "Erforschen Sie, wie stark die nachgefragte Menge auf Preisänderungen reagiert und wann eine Preiserhöhung den Gesamtumsatz (P × Q) steigert oder senkt.",
+          formula: "ε_d = (ΔQ / Q) / (ΔP / P)  |  Umsatz U = P · Q",
+          defaults: {
+            price: 40,
+            elasticityType: 50,
+            demandBase: 100
+          },
+          controls: [
+            {
+              key: "price",
+              type: "range",
+              label: "Marktpreis (P)",
+              unit: " €",
+              min: 10,
+              max: 90,
+              step: 2,
+              help: "Legt den aktuellen Preis auf der Nachfragekurve und damit Menge Q sowie Umsatz P·Q fest."
+            },
+            {
+              key: "elasticityType",
+              type: "range",
+              label: "Elastizität / Steilheit der Nachfrage",
+              unit: "",
+              min: 20,
+              max: 90,
+              step: 5,
+              help: "Niedrige Werte = steilere, eher unelastische Nachfrage; hohe Werte = flachere, elastischere Nachfrage."
+            },
+            {
+              key: "demandBase",
+              type: "range",
+              label: "Maximale Nachfragebasis (Q_max)",
+              unit: " Einh.",
+              min: 60,
+              max: 140,
+              step: 5,
+              help: "Spiegelt Marktgröße und Grundbedarf wider."
+            }
+          ],
+          prompts: [
+            "Warum ist der Gesamtumsatz bei einer linearen Nachfragekurve genau im Bereich |ε_d| ≈ 1 maximal?",
+            "Warum reagieren Güter des täglichen Grundbedarfs oder mit wenigen Substituten oft unelastischer?",
+            "Wann lohnt sich aus Sicht eines Anbieters eine Preissenkung, um den Umsatz zu erhöhen?"
+          ]
+        },
+
+        externalities: {
+          id: "externalities",
+          title: "Externe Effekte, Pigou-Steuer & Wohlfahrt",
+          description:
+            "Vergleichen Sie private Grenzkosten (MPC) mit sozialen Grenzkosten/Nutzen (MSC/MSB) und prüfen Sie, wie eine Pigou-Steuer oder Subvention den Wohlfahrtsverlust (Deadweight Loss) beeinflusst.",
+          formula: "Soziale Wohlfahrt = KR + PR + Staatseinnahme ± Externer Effekt",
+          defaults: {
+            extType: "negative",
+            externalImpact: 22,
+            pigouIntervention: 0
+          },
+          controls: [
+            {
+              key: "extType",
+              type: "segmented",
+              twoCol: true,
+              label: "Art des externen Effekts",
+              help: "Negativ = externer Schaden (z. B. Emissionen); Positiv = externer Nutzen (z. B. Bildung/Impfung).",
+              options: [
+                { value: "negative", label: "Negativ (Schaden)" },
+                { value: "positive", label: "Positiv (Nutzen)" }
+              ]
+            },
+            {
+              key: "externalImpact",
+              type: "range",
+              label: "Externer Effekt pro Einheit",
+              unit: " €",
+              min: 0,
+              max: 40,
+              step: 2,
+              help: "Höhe des marginalen externen Schadens oder Nutzens je gehandelter Einheit."
+            },
+            {
+              key: "pigouIntervention",
+              type: "range",
+              label: "Pigou-Steuer (+) / Subvention (−)",
+              unit: " €",
+              min: -35,
+              max: 35,
+              step: 1,
+              help: "Positive Werte wirken wie eine Steuer auf Anbieter; negative Werte wie eine Subvention."
+            }
+          ],
+          prompts: [
+            "Warum verfehlt ein unregulierter Markt bei externen Effekten das gesellschaftliche Wohlfahrtsoptimum?",
+            "Wie wirkt eine Pigou-Steuer in Höhe des marginalen externen Schadens auf Preis, Menge und Wohlfahrtsverlust?",
+            "Welche praktischen Herausforderungen bestehen in der Realität bei der Messung externer Effekte?"
+          ]
+        },
+
+        market_power: {
+          id: "market_power",
+          title: "Marktformen: Vollkommene Konkurrenz vs. Monopol",
+          description:
+            "Stellen Sie vollkommene Konkurrenz (Preisnehmer, P = GK) und Monopol (Preissetzer mit Marktmacht, MR = GK) gegenüber und beobachten Sie Preisaufschlag, Mengenrückgang und Wohlfahrtsverlust.",
+          formula: "Konkurrenz: P = GK(Q)  |  Monopol: MR(Q) = GK(Q), P = P_d(Q)",
+          defaults: {
+            marketStructure: "monopoly",
+            demandIntercept: 100,
+            marginalCostSlope: 0.7
+          },
+          controls: [
+            {
+              key: "marketStructure",
+              type: "segmented",
+              twoCol: true,
+              label: "Marktform",
+              help: "Wechseln Sie zwischen atomistischer Konkurrenz und einem gewinnmaximierenden Monopol.",
+              options: [
+                { value: "competition", label: "Konkurrenz" },
+                { value: "monopoly", label: "Monopol" }
+              ]
+            },
+            {
+              key: "demandIntercept",
+              type: "range",
+              label: "Marktgröße / Zahlungsbereitschaft (a)",
+              unit: " €",
+              min: 70,
+              max: 130,
+              step: 5,
+              help: "Höhere Zahlungsbereitschaft verschiebt Nachfrage- und Grenzerlöskurve nach oben."
+            },
+            {
+              key: "marginalCostSlope",
+              type: "range",
+              label: "Grenzkosten-Steigung",
+              unit: "",
+              min: 0.3,
+              max: 1.4,
+              step: 0.1,
+              help: "Gibt an, wie stark die Grenzkosten mit zunehmender Produktionsmenge ansteigen."
+            }
+          ],
+          prompts: [
+            "Warum verläuft die Grenzerlöskurve (MR) bei linearer Nachfrage doppelt so steil wie die Nachfragekurve?",
+            "Welcher Teil der früheren Konsumentenrente wird im Monopol zur Produzentenrente – und welcher geht verloren?",
+            "Welche Rolle spielt Marktzutritt oder Regulierung bei natürlichen Monopolen?"
+          ]
+        }
+      };
+
+      const PRESETS = {
+        harvest_shock: {
+          scenario: "supply_demand",
+          params: { demandShift: 0, supplyShift: 18, priceControlType: "none", priceControlValue: 45 },
+          toastTitle: "Ernteschock / Angebotsrückgang",
+          toastMsg: "Produktionskosten steigen um +18 €: Das Angebot verschiebt sich nach links, P* steigt und Q* sinkt."
+        },
+        income_boom: {
+          scenario: "supply_demand",
+          params: { demandShift: 20, supplyShift: 0, priceControlType: "none", priceControlValue: 45 },
+          toastTitle: "Einkommensboom (Nachfrageschub)",
+          toastMsg: "Die Nachfrage verschiebt sich um +20 € nach rechts: Sowohl Gleichgewichtspreis als auch Menge steigen."
+        },
+        price_intervention: {
+          scenario: "supply_demand",
+          params: { demandShift: 0, supplyShift: 0, priceControlType: "ceiling", priceControlValue: 32 },
+          toastTitle: "Bindender Höchstpreis (Preisdeckel)",
+          toastMsg: "Ein Preisdeckel von 32 € unterhalb von P* erzeugt eine Knappheit (Nachfrage > Angebot) und Wohlfahrtsverlust."
+        },
+        pigou_tax: {
+          scenario: "externalities",
+          params: { extType: "negative", externalImpact: 24, pigouIntervention: 24 },
+          toastTitle: "Pigou-Steuer internalisiert externen Schaden",
+          toastMsg: "Eine Steuer von 24 € gleicht den externen Schaden aus und führt die Menge in Richtung Sozialoptimum."
+        }
+      };
+
+      /* =====================================================================
+         1B. PRAXISAUFGABEN (3 PRO SZENARIO = 12 AUFGABEN) & QUIZ-FRAGEN (12)
+         ===================================================================== */
+      const SCENARIO_TASKS = {
+        supply_demand: [
+          {
+            id: "sd_1",
+            difficulty: "Grundlagen",
+            title: "Bindender Höchstpreis & Knappheit erzeugen",
+            prompt:
+              "Stelle im Markt einen bindenden Höchstpreis (Preisdeckel) ein, sodass eine Nachfragelücke / Knappheit von mindestens 15 Einheiten entsteht.",
+            demoParams: {
+              demandShift: 0,
+              supplyShift: 0,
+              priceControlType: "ceiling",
+              priceControlValue: 30
+            },
+            solutionText:
+              "Wähle ‚Höchstpreis‘ und setze den Grenzpreis deutlich unter dem Gleichgewichtspreis P* (z. B. 30 € bei Basis-Parametern), damit Nachfragemenge und Angebotsmenge auseinanderfallen.",
+            check: (p, m) => {
+              if (p.priceControlType !== "ceiling") {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: "Wähle zuerst bei ‚Staatliche Preisintervention‘ die Option ‚Höchstpreis‘."
+                };
+              }
+              if (m.shortage >= 15) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Sehr gut! Es besteht eine Knappheit von ${m.shortage.toFixed(1)} Einheiten (≥ 15) bei einem Höchstpreis von ${p.priceControlValue} €.`
+                };
+              }
+              if (m.shortage > 0) {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: `Fast geschafft: Aktuell beträgt die Knappheit ${m.shortage.toFixed(1)} Einheiten. Senke den Höchstpreis noch etwas weiter (oder erhöhe die Nachfrage).`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: `Der Höchstpreis (${p.priceControlValue} €) ist aktuell nicht bindend (P* liegt bei ${m.pStar.toFixed(1)} €). Senke P_Grenze unter P*.`
+              };
+            }
+          },
+          {
+            id: "sd_2",
+            difficulty: "Analyse",
+            title: "Kostenanstieg durch Nachfrageboom kompensieren",
+            prompt:
+              "Angenommen, die Produktionskosten steigen um +16 € (Angebotsverschiebung = +16 €). Verschiebe die Nachfrage so, dass der Gleichgewichtspreis P* mindestens 62 € erreicht.",
+            demoParams: {
+              demandShift: 18,
+              supplyShift: 16,
+              priceControlType: "none",
+              priceControlValue: 45
+            },
+            solutionText:
+              "Setze ‚Angebots-Verschiebung‘ auf +16 € und erhöhe ‚Nachfrage-Verschiebung‘ auf mindestens +16 € (z. B. +18 €), sodass P* ≥ 62 € steigt.",
+            check: (p, m) => {
+              if (p.supplyShift < 14 || p.supplyShift > 18) {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: `Stelle die Angebots-Verschiebung auf +16 € Kosten ein (aktuell: ${p.supplyShift > 0 ? "+" : ""}${p.supplyShift} €).`
+                };
+              }
+              if (m.pStar >= 62) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Treffer! Bei +${p.supplyShift} € Kosten und +${p.demandShift} € Nachfrage steigt P* auf ${m.pStar.toFixed(1)} € (≥ 62 €).`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: `Aktuell liegt P* bei ${m.pStar.toFixed(1)} €. Erhöhe die Nachfrage-Verschiebung weiter nach rechts (+€), um P* ≥ 62 € zu erreichen.`
+              };
+            }
+          },
+          {
+            id: "sd_3",
+            difficulty: "Transfer",
+            title: "Wirkung eines bindenden Mindestpreises beurteilen",
+            prompt:
+              "Aktiviere einen bindenden Mindestpreis über dem Gleichgewichtspreis. Welche Folge tritt typischerweise auf?",
+            choices: [
+              "Ein Angebotsüberschuss (mehr Angebot als Nachfrage zum Mindestpreis)",
+              "Eine Nachfragelücke (Schlangen vor den Geschäften)",
+              "Ein Sinken des Marktpreises unter das Gleichgewicht"
+            ],
+            correctIndex: 0,
+            solutionText:
+              "Ein bindender Mindestpreis liegt über P*: Anbieter wollen mehr verkaufen, während Käufer weniger nachfragen – es entsteht ein Angebotsüberschuss.",
+            check: (p, m, extra) => {
+              if (extra.choiceIndex === null || extra.choiceIndex === undefined) {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: "Bitte wähle eine der drei Antwortmöglichkeiten aus."
+                };
+              }
+              if (extra.choiceIndex === 0) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: "Richtig! Ein bindender Mindestpreis über P* führt zu einem Angebotsüberschuss und einem Wohlfahrtsverlust."
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: "Nicht ganz: Überlege, wie Käufer und Anbieter reagieren, wenn der gesetzliche Mindestpreis höher als der Gleichgewichtspreis ist."
+              };
+            }
+          }
+        ],
+
+        elasticity: [
+          {
+            id: "el_1",
+            difficulty: "Grundlagen",
+            title: "Preisunelastischen Bereich ansteuern",
+            prompt:
+              "Stelle die Parameter so ein, dass die Preiselastizität |ε_d| unter 0,60 liegt (deutlich unelastische Nachfrage).",
+            demoParams: {
+              price: 22,
+              elasticityType: 20,
+              demandBase: 110
+            },
+            solutionText:
+              "Wähle eine niedrige Elastizität/Steilheit (z. B. 20) und einen eher niedrigen Preis (z. B. 22 €), sodass |ε_d| < 0,60 wird.",
+            check: (p, m) => {
+              if (m.absElasticity < 0.6) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Gelungen! |ε_d| beträgt aktuell ${m.absElasticity.toFixed(2)} (< 0,60) – die Nachfrage reagiert schwach auf Preisänderungen.`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: `Aktuell ist |ε_d| = ${m.absElasticity.toFixed(2)}. Senke den Preis und/oder wähle eine geringere Preiselastizität (weiter links).`
+              };
+            }
+          },
+          {
+            id: "el_2",
+            difficulty: "Analyse",
+            title: "Umsatzmaximum annähern",
+            prompt:
+              "Finde einen Preis P, bei dem der Gesamtumsatz (P × Q) mindestens 92 % des modellierten Umsatzmaximums erreicht.",
+            demoParams: {
+              price: 50,
+              elasticityType: 50,
+              demandBase: 100
+            },
+            solutionText:
+              "Bei linearer Nachfrage liegt das Umsatzmaximum genau in der Mitte (|ε_d| ≈ 1,0). Stelle den Preis in die Nähe des angezeigten Umsatz-Optimums.",
+            check: (p, m) => {
+              const ratio = m.maxRevenue > 0 ? m.revenue / m.maxRevenue : 0;
+              if (ratio >= 0.92) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Ausgezeichnet! Der Umsatz beträgt ${Math.round(m.revenue)} € (${Math.round(ratio * 100)}% des Maximums bei |ε_d| = ${m.absElasticity.toFixed(2)}).`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: `Aktuell erreichst du ${Math.round(ratio * 100)}% des Umsatzmaximums. Bewege den Preis näher an das Umsatz-Optimum (ca. ${m.pRevMax.toFixed(0)} €).`
+              };
+            }
+          },
+          {
+            id: "el_3",
+            difficulty: "Transfer",
+            title: "Preiserhöhung bei elastischer Nachfrage",
+            prompt:
+              "Was passiert mit dem Gesamtumsatz U = P · Q, wenn ein Anbieter im preiselastischen Bereich (|ε_d| > 1) den Preis leicht erhöht?",
+            choices: [
+              "Der Gesamtumsatz sinkt, weil die Menge prozentual stärker fällt als der Preis steigt.",
+              "Der Gesamtumsatz steigt stark, weil jeder Käufer mehr zahlt.",
+              "Der Gesamtumsatz bleibt exakt konstant."
+            ],
+            correctIndex: 0,
+            solutionText:
+              "Bei |ε_d| > 1 überwiegt der Mengenrückgang den Preisanstieg – der Gesamtumsatz nimmt ab.",
+            check: (p, m, extra) => {
+              if (extra.choiceIndex === null || extra.choiceIndex === undefined) {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: "Bitte wähle eine Antwort aus."
+                };
+              }
+              if (extra.choiceIndex === 0) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: "Richtig! Bei preiselastischer Nachfrage führt eine Preiserhöhung zu einem überproportionalen Mengenrückgang und sinkendem Umsatz."
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: "Prüfe das Verhältnis zwischen prozentualem Mengenrückgang und prozentualem Preisanstieg bei |ε_d| > 1."
+              };
+            }
+          }
+        ],
+
+        externalities: [
+          {
+            id: "ex_1",
+            difficulty: "Grundlagen",
+            title: "Wohlfahrtsverlust durch externe Kosten erzeugen",
+            prompt:
+              "Stelle einen negativen externen Effekt von mindestens 24 € pro Einheit ein (ohne ausgleichende Steuer), sodass ein Wohlfahrtsverlust > 100 € entsteht.",
+            demoParams: {
+              extType: "negative",
+              externalImpact: 26,
+              pigouIntervention: 0
+            },
+            solutionText:
+              "Wähle ‚Negativ (Schaden)‘, stelle ‚Externer Effekt pro Einheit‘ auf ≥ 24 € und belasse die Steuer/Subvention bei 0 €.",
+            check: (p, m) => {
+              if (p.extType === "negative" && p.externalImpact >= 24 && m.dwl > 100) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Richtig! Der externe Schaden von ${p.externalImpact} €/Einh. erzeugt einen Wohlfahrtsverlust von ${Math.round(m.dwl)} €.`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: `Aktuell beträgt der Wohlfahrtsverlust ${Math.round(m.dwl)} €. Nutze ‚Negativ (Schaden)‘ mit ≥ 24 €/Einh. und wenig/keiner Steuer.`
+              };
+            }
+          },
+          {
+            id: "ex_2",
+            difficulty: "Analyse",
+            title: "Pigou-Steuer optimal kalibrieren",
+            prompt:
+              "Internalisiere bei einem negativen externen Effekt von 24 € pro Einheit den Schaden so, dass der Wohlfahrtsverlust auf unter 5 € sinkt.",
+            demoParams: {
+              extType: "negative",
+              externalImpact: 24,
+              pigouIntervention: 24
+            },
+            solutionText:
+              "Setze bei einem externen Schaden von 24 € die Pigou-Steuer ebenfalls auf +24 € pro Einheit: So decken private Grenzkosten plus Steuer die sozialen Grenzkosten.",
+            check: (p, m) => {
+              if (p.extType === "negative" && Math.abs(p.externalImpact - 24) <= 2 && m.dwl < 5) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Perfekt! Mit einer Pigou-Steuer von ${p.pigouIntervention} € sinkt der Wohlfahrtsverlust auf ${m.dwl.toFixed(1)} €.`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: `Achte auf ‚Negativ (Schaden)‘ = 24 € und stelle die Pigou-Steuer auf +24 € (aktuell: ${p.pigouIntervention} €, DWL: ${m.dwl.toFixed(1)} €).`
+              };
+            }
+          },
+          {
+            id: "ex_3",
+            difficulty: "Transfer",
+            title: "Positiven externen Nutzen steuern",
+            prompt:
+              "Wechsle auf ‚Positiv (Nutzen)‘ mit 20 € Nutzen pro Einheit. Welches Instrument lenkt die Menge typischerweise nach oben in Richtung Sozialoptimum?",
+            choices: [
+              "Eine Subvention (bzw. Förderung) pro Einheit",
+              "Eine hohe Produktionssteuer auf das Gut",
+              "Ein Verkaufsverbot für Anbieter"
+            ],
+            correctIndex: 0,
+            solutionText:
+              "Bei positiven externen Effekten (z. B. Bildung, Impfungen) wird ohne Eingriff zu wenig konsumiert/produziert; eine Subvention senkt den Preis und erhöht die Menge.",
+            check: (p, m, extra) => {
+              if (extra.choiceIndex === null || extra.choiceIndex === undefined) {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: "Bitte wähle eine Antwortmöglichkeit aus."
+                };
+              }
+              if (extra.choiceIndex === 0) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: "Richtig! Eine Subvention hilft, positive Externalitäten zu internalisieren und die Menge dem sozialen Optimum anzunähern."
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: "Überlege: Ist die Menge bei positiven externen Effekten im unregulierten Markt zu klein oder zu groß?"
+              };
+            }
+          }
+        ],
+
+        market_power: [
+          {
+            id: "mp_1",
+            difficulty: "Grundlagen",
+            title: "Monopol-Wohlfahrtsverlust sichtbar machen",
+            prompt:
+              "Stelle die Marktform ‚Monopol‘ ein und wähle eine Marktgröße von mindestens 110 €, sodass ein Wohlfahrtsverlust von über 200 € entsteht.",
+            demoParams: {
+              marketStructure: "monopoly",
+              demandIntercept: 115,
+              marginalCostSlope: 0.7
+            },
+            solutionText:
+              "Wähle ‚Monopol‘ und stelle ‚Marktgröße / Zahlungsbereitschaft (a)‘ auf ≥ 110 €.",
+            check: (p, m) => {
+              if (p.marketStructure === "monopoly" && p.demandIntercept >= 110 && m.dwl > 200) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Sehr gut! Im Monopol entsteht bei a = ${p.demandIntercept} € ein Wohlfahrtsverlust von ${Math.round(m.dwl)} €.`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: `Wähle ‚Monopol‘ und erhöhe die Marktgröße auf ≥ 110 € (aktuell: Marktform = ${p.marketStructure}, a = ${p.demandIntercept} €, DWL = ${Math.round(m.dwl)} €).`
+              };
+            }
+          },
+          {
+            id: "mp_2",
+            difficulty: "Analyse",
+            title: "Vergleich Konkurrenz vs. Monopol bei steilen Kosten",
+            prompt:
+              "Setze die Grenzkosten-Steigung auf 1,2 € / Q² und vergleiche ‚Monopol‘ mit ‚Konkurrenz‘. Um wie viele Einheiten ist die Monopolmenge kleiner als die Konkurrenzmenge?",
+            choices: [
+              "Die Monopolmenge liegt deutlich unter der Konkurrenzmenge (Mengenverknappung).",
+              "Die Monopolmenge ist immer doppelt so groß wie die Konkurrenzmenge.",
+              "Beide Mengen sind bei steilen Kosten identisch."
+            ],
+            correctIndex: 0,
+            solutionText:
+              "Da im Monopol MR < P gilt, produziert der Monopolist bis MR = GK statt P = GK – die Menge ist kleiner und der Preis höher.",
+            check: (p, m, extra) => {
+              if (extra.choiceIndex === null || extra.choiceIndex === undefined) {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: "Bitte wähle eine Antwortmöglichkeit aus."
+                };
+              }
+              if (extra.choiceIndex === 0) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: `Richtig! Bei GK-Steigung ${m.gkSlope.toFixed(1)} liegt Q_Monopol (${m.qMono.toFixed(1)}) unter Q_Konkurrenz (${m.qComp.toFixed(1)}).`
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: "Vergleiche im Graph die Schnittpunkte MR = GK (Monopol) und P = GK (Konkurrenz)."
+              };
+            }
+          },
+          {
+            id: "mp_3",
+            difficulty: "Transfer",
+            title: "Warum weicht der Monopolpreis von den Grenzkosten ab?",
+            prompt:
+              "Welche Aussage erklärt ökonomisch treffend, warum ein Monopolist einen Preis über seinen Grenzkosten setzt?",
+            choices: [
+              "Eine zusätzliche Verkaufseinheit senkt den Preis für alle bisherigen Einheiten, sodass MR < P ist.",
+              "Ein Monopolist hat keinerlei Produktionskosten.",
+              "Konsumenten im Monopol haben keine Zahlungsbereitschaftsgrenze."
+            ],
+            correctIndex: 0,
+            solutionText:
+              "Beim Abverkauf einer weiteren Einheit muss der Monopolist bei einheitlichem Preis oft den Preis senken – der Grenzerlös liegt unter dem Preis.",
+            check: (p, m, extra) => {
+              if (extra.choiceIndex === null || extra.choiceIndex === undefined) {
+                return {
+                  ok: false,
+                  type: "hint",
+                  msg: "Bitte wähle eine Antwort aus."
+                };
+              }
+              if (extra.choiceIndex === 0) {
+                return {
+                  ok: true,
+                  type: "success",
+                  msg: "Genau richtig! Der Preiseffekt auf inframarginale Einheiten macht den Grenzerlös kleiner als den Preis."
+                };
+              }
+              return {
+                ok: false,
+                type: "hint",
+                msg: "Denke an den Zusammenhang zwischen Preis (P), Grenzerlös (MR) und abgesetzter Menge."
+              };
+            }
+          }
+        ]
+      };
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: "q1",
+          topic: "supply_demand",
+          topicLabel: "Angebot & Nachfrage",
+          type: "Single-Choice",
+          question: "Was bewirkt eine Erhöhung der Produktionskosten (z. B. durch teurere Vorprodukte) auf einem Wettbewerbsmarkt?",
+          options: [
+            "Das Angebot verschiebt sich nach links; der Gleichgewichtspreis steigt und die Menge sinkt.",
+            "Das Angebot verschiebt sich nach rechts; Preis und Menge steigen gleichzeitig.",
+            "Die Nachfragekurve verschiebt sich nach links; der Preis steigt.",
+            "Es gibt keine Wirkung auf das Marktgleichgewicht."
+          ],
+          correctIndex: 0,
+          explanation: "Höhere Stückkosten bedeuten, dass Anbieter bei jedem Preis eine geringere Menge anbieten können oder wollen – das Angebot geht zurück (Linksverschiebung)."
+        },
+        {
+          id: "q2",
+          topic: "supply_demand",
+          topicLabel: "Angebot & Nachfrage",
+          type: "Aussage-Bewertung",
+          question: "Ein wirksamer (bindender) staatlicher Höchstpreis liegt über dem freien Marktgleichgewichtspreis.",
+          options: [
+            "Falsch – ein bindender Höchstpreis liegt unter dem Gleichgewichtspreis.",
+            "Richtig – jeder Höchstpreis erhöht automatisch die gehandelte Menge."
+          ],
+          correctIndex: 0,
+          explanation: "Ein Höchstpreis begrenzt den Preis nach oben. Liegt er oberhalb von P*, darf der Marktpreis weiterhin bei P* liegen und der Eingriff ist nicht bindend."
+        },
+        {
+          id: "q3",
+          topic: "supply_demand",
+          topicLabel: "Angebot & Nachfrage",
+          type: "Berechnung / Interpretation",
+          question: "Im Basismodell gilt P_D = 100 − 0,8·Q und P_S = 15 + 0,7·Q. Wie hoch ist die Gleichgewichtsmenge Q*?",
+          options: [
+            "Q* = 56,7 Einheiten (85 / 1,5)",
+            "Q* = 100,0 Einheiten",
+            "Q* = 25,0 Einheiten",
+            "Q* = 85,0 Einheiten"
+          ],
+          correctIndex: 0,
+          explanation: "Durch Gleichsetzen (100 − 0,8·Q = 15 + 0,7·Q) erhält man 85 = 1,5·Q, also Q* = 85 / 1,5 ≈ 56,7 Einheiten."
+        },
+        {
+          id: "q4",
+          topic: "elasticity",
+          topicLabel: "Elastizität",
+          type: "Single-Choice",
+          question: "Wann steigt der Gesamtumsatz (U = P · Q) eines Unternehmens bei einer Preiserhöhung?",
+          options: [
+            "Wenn die Nachfrage preiselastisch ist (|ε_d| > 1).",
+            "Wenn die Nachfrage preisunelastisch ist (|ε_d| < 1).",
+            "Immer, unabhängig von der Preiselastizität.",
+            "Nur wenn die Nachfragekurve waagerecht verläuft."
+          ],
+          correctIndex: 1,
+          explanation: "Bei unelastischer Nachfrage (|ε_d| < 1) fällt die nachgefragte Menge prozentual geringer als der Preis steigt – der Gesamtumsatz nimmt zu."
+        },
+        {
+          id: "q5",
+          topic: "elasticity",
+          topicLabel: "Elastizität",
+          type: "Aussage-Bewertung",
+          question: "Güter mit vielen nahen Substituten weisen tendenziell eine höhere Preiselastizität der Nachfrage auf als Güter ohne Substitute.",
+          options: [
+            "Richtig – Käufer können leichter auf Alternativen ausweichen.",
+            "Falsch – Substitute machen die Nachfrage unelastischer."
+          ],
+          correctIndex: 0,
+          explanation: "Wenn es gute Alternativen gibt, wechseln Nachfrager bei einem Preisanstieg rascher zu anderen Anbietern; die Reaktion auf Preisänderungen ist stärker."
+        },
+        {
+          id: "q6",
+          topic: "elasticity",
+          topicLabel: "Elastizität",
+          type: "Berechnung / Interpretation",
+          question: "Ein Anbieter verkauft bei einem Preis von 40 € genau 50 Einheiten. Wie groß ist der Gesamtumsatz?",
+          options: [
+            "2.000 €",
+            "90 €",
+            "1.250 €",
+            "4.000 €"
+          ],
+          correctIndex: 0,
+          explanation: "Der Gesamtumsatz berechnet sich direkt als Preis mal verkaufte Menge: U = 40 € · 50 = 2.000 €."
+        },
+        {
+          id: "q7",
+          topic: "externalities",
+          topicLabel: "Externalitäten",
+          type: "Single-Choice",
+          question: "Was kennzeichnet eine negative Externalität in der Produktion (z. B. Luftschadstoffe)?",
+          options: [
+            "Die sozialen Grenzkosten liegen über den privaten Grenzkosten.",
+            "Konsumenten zahlen einen zu hohen Preis ohne Grund.",
+            "Der Markt produziert automatisch zu wenig.",
+            "Es entsteht kein Wohlfahrtsverlust."
+          ],
+          correctIndex: 0,
+          explanation: "Zusätzlich zu den privaten Kosten des Unternehmens fallen externe Kosten für Dritte an: MSC = MPC + externer Schaden > MPC."
+        },
+        {
+          id: "q8",
+          topic: "externalities",
+          topicLabel: "Externalitäten",
+          type: "Aussage-Bewertung",
+          question: "Eine Pigou-Steuer in Höhe des marginalen externen Schadens kann helfen, die Marktmenge an das soziale Optimum heranzuführen.",
+          options: [
+            "Richtig – sie internalisiert den externen Schaden im Kalkül der Akteure.",
+            "Falsch – eine Steuer vergrößert den externen Schaden stets weiter."
+          ],
+          correctIndex: 0,
+          explanation: "Durch die Steuer wird der externe Schaden in die Kostenentscheidung einbezogen, sodass die private Menge auf das effiziente Niveau Q* sinkt."
+        },
+        {
+          id: "q9",
+          topic: "externalities",
+          topicLabel: "Externalitäten",
+          type: "Berechnung / Interpretation",
+          question: "Bei einem positiven externen Nutzen (z. B. Weiterbildung) ist die unregulierte Marktmenge typischerweise...",
+          options: [
+            "...zu klein im Vergleich zum sozialen Optimum.",
+            "...zu groß im Vergleich zum sozialen Optimum.",
+            "...immer identisch mit dem sozialen Optimum.",
+            "...gleich null."
+          ],
+          correctIndex: 0,
+          explanation: "Weil der gesellschaftliche Nutzen über den privaten Nutzen hinausgeht, wird ohne staatliche Förderung (z. B. Subvention) zu wenig nachgefragt bzw. bereitgestellt."
+        },
+        {
+          id: "q10",
+          topic: "market_power",
+          topicLabel: "Konkurrenz vs. Monopol",
+          type: "Single-Choice",
+          question: "Welche Bedingung nutzt ein gewinnmaximierendes Monopol zur Festlegung seiner Menge?",
+          options: [
+            "Grenzerlös = Grenzkosten (MR = GK)",
+            "Preis = Durchschnittskosten (P = DK)",
+            "Nachfrage = Angebot ohne Grenzkosten",
+            "Grenzerlös = 0"
+          ],
+          correctIndex: 0,
+          explanation: "Solange der Grenzerlös (MR) die Grenzkosten (GK) übersteigt, erhöht eine zusätzliche Einheit den Gewinn; das Gewinnmaximum liegt bei MR = GK."
+        },
+        {
+          id: "q11",
+          topic: "market_power",
+          topicLabel: "Konkurrenz vs. Monopol",
+          type: "Aussage-Bewertung",
+          question: "Bei einer fallenden linearen Nachfragekurve verläuft die Grenzerlöskurve (MR) steiler als die Nachfragekurve.",
+          options: [
+            "Richtig – der Grenzerlös sinkt doppelt so schnell wie der Preis.",
+            "Falsch – Grenzerlös und Preis fallen gleich schnell."
+          ],
+          correctIndex: 0,
+          explanation: "Für P(Q) = a − b·Q gilt Erlös E(Q) = a·Q − b·Q² und damit der Grenzerlös MR(Q) = a − 2·b·Q (doppelte Steigung)."
+        },
+        {
+          id: "q12",
+          topic: "market_power",
+          topicLabel: "Konkurrenz vs. Monopol",
+          type: "Berechnung / Interpretation",
+          question: "Warum entsteht im Monopol im Vergleich zur vollkommenen Konkurrenz ein Wohlfahrtsverlust (Deadweight Loss)?",
+          options: [
+            "Weil eine geringere Menge gehandelt wird und vorteilhafte Tauschgeschäfte unterbleiben.",
+            "Weil der Monopolist zu viele Einheiten verschenkt.",
+            "Weil Konsumentenrente im Monopol negativ werden muss.",
+            "Weil Grenzkosten im Monopol unendlich hoch sind."
+          ],
+          correctIndex: 0,
+          explanation: "Zwischen Monopolmenge und Wettbewerbsmenge gibt es Käufer, deren Zahlungsbereitschaft über den Grenzkosten liegt – diese Transaktionen finden aber wegen des höheren Preises nicht statt."
+        }
+      ];
+
+      /* =====================================================================
+         2. ZUSTANDSVERWALTUNG (STATE)
+         ===================================================================== */
+      const state = {
+        activeScenario: "supply_demand", // "supply_demand" | "elasticity" | "externalities" | "market_power" | "quiz"
+        lecturerOpen: false,
+        showAllSolutions: false,
+        params: {
+          supply_demand: { ...SCENARIOS.supply_demand.defaults },
+          elasticity: { ...SCENARIOS.elasticity.defaults },
+          externalities: { ...SCENARIOS.externalities.defaults },
+          market_power: { ...SCENARIOS.market_power.defaults }
+        },
+        taskProgress: {}, // taskId -> { solved: boolean, feedback: object, choiceIndex?: number, showSol?: boolean }
+        quizFilter: "all",
+        quizOrder: QUIZ_QUESTIONS.map((q) => q.id),
+        quizAnswers: {}, // questionId -> selectedOptionIndex
+        quizWrongOnlyIds: null,
+        lastChangedKey: null
+      };
+
+      /* =====================================================================
+         3. ÖKONOMISCHE BERECHNUNGSLOGIK (MODELLKERNE)
+         ===================================================================== */
+      function computeSupplyDemand(p) {
+        // Basis: P_d = 100 - 0.8*Q + demandShift; P_s = 15 + 0.7*Q + supplyShift
+        const a = Math.max(40, 100 + p.demandShift);
+        const b = 0.8;
+        const c = Math.max(5, 15 + p.supplyShift);
+        const d = 0.7;
+
+        const qStar = Math.max(0, (a - c) / (b + d));
+        const pStar = Math.max(0, a - b * qStar);
+
+        let tradedQ = qStar;
+        let marketP = pStar;
+        let regime = "equilibrium"; // "equilibrium" | "shortage" | "surplus"
+        let shortage = 0;
+        let surplus = 0;
+        let dwl = 0;
+
+        if (p.priceControlType === "ceiling" && p.priceControlValue < pStar) {
+          regime = "shortage";
+          marketP = Math.max(0, p.priceControlValue);
+          const qDemanded = Math.max(0, (a - marketP) / b);
+          const qSupplied = Math.max(0, (marketP - c) / d);
+          tradedQ = Math.min(qDemanded, qSupplied);
+          shortage = Math.max(0, qDemanded - qSupplied);
+
+          const pDemandAtTraded = a - b * tradedQ;
+          const pSupplyAtTraded = c + d * tradedQ;
+          dwl = 0.5 * Math.max(0, pDemandAtTraded - pSupplyAtTraded) * Math.max(0, qStar - tradedQ);
+        } else if (p.priceControlType === "floor" && p.priceControlValue > pStar) {
+          regime = "surplus";
+          marketP = Math.max(0, p.priceControlValue);
+          const qDemanded = Math.max(0, (a - marketP) / b);
+          const qSupplied = Math.max(0, (marketP - c) / d);
+          tradedQ = Math.min(qDemanded, qSupplied);
+          surplus = Math.max(0, qSupplied - qDemanded);
+
+          const pDemandAtTraded = a - b * tradedQ;
+          const pSupplyAtTraded = c + d * tradedQ;
+          dwl = 0.5 * Math.max(0, pDemandAtTraded - pSupplyAtTraded) * Math.max(0, qStar - tradedQ);
+        }
+
+        const cs = 0.5 * Math.max(0, a - marketP) * tradedQ;
+        const ps = 0.5 * Math.max(0, marketP - c) * tradedQ;
+        const totalWelfare = cs + ps;
+
+        return {
+          a, b, c, d,
+          qStar, pStar,
+          tradedQ, marketP,
+          regime, shortage, surplus,
+          cs, ps, dwl, totalWelfare
+        };
+      }
+
+      function computeElasticity(p) {
+        // Lineare Nachfrage: Q(P) = Q_max - slope * P, wobei slope aus elasticityType abgeleitet wird
+        const qMax = p.demandBase;
+        // elasticityType in [20..90] -> slope in [0.45 .. 1.65]
+        const slope = 0.45 + ((p.elasticityType - 20) / 70) * 1.2;
+        const price = Math.min(p.price, Math.max(2, (qMax - 2) / slope));
+        const quantity = Math.max(0, qMax - slope * price);
+        const revenue = price * quantity;
+
+        // Punktelastizität |ε_d| = slope * (P / Q)
+        const absElasticity = quantity > 0.01 ? slope * (price / quantity) : 9.99;
+
+        // Umsatzmaximum bei P_maxRev = qMax / (2 * slope)
+        const pRevMax = Math.max(0, qMax / (2 * slope));
+        const qRevMax = Math.max(0, qMax - slope * pRevMax);
+        const maxRevenue = pRevMax * qRevMax;
+
+        let regime = "unit";
+        if (absElasticity < 0.92) regime = "inelastic";
+        else if (absElasticity > 1.08) regime = "elastic";
+
+        return {
+          qMax, slope, price, quantity, revenue,
+          absElasticity, pRevMax, maxRevenue, regime
+        };
+      }
+
+      function computeExternalities(p) {
+        // Nachfrage: P_d = 95 - 0.8*Q; Privates Angebot (MPC): P_mpc = 15 + 0.7*Q
+        const a = 95;
+        const b = 0.8;
+        const c = 15;
+        const d = 0.7;
+
+        const ext = p.externalImpact;
+        const isNeg = p.extType === "negative";
+        const tau = p.pigouIntervention; // + = Steuer auf Anbieter, - = Subvention
+
+        // Privates Marktgleichgewicht mit Intervention tau
+        const cEff = Math.max(2, c + tau);
+        const qPrivate = Math.max(0, (a - cEff) / (b + d));
+        const pPrivate = Math.max(0, a - b * qPrivate);
+
+        // Soziales Optimum (ohne Verzerrung durch tau):
+        // Bei negativer Externalität: MSC = MPC + ext -> optimal Q_opt löst a - b*Q = c + ext + d*Q
+        // Bei positiver Externalität: MSB = MPB + ext -> optimal Q_opt löst a + ext - b*Q = c + d*Q
+        const qOpt = isNeg
+          ? Math.max(0, (a - (c + ext)) / (b + d))
+          : Math.max(0, (a + ext - c) / (b + d));
+
+        const pOptDemand = Math.max(0, a - b * qOpt);
+        const pOptSupply = Math.max(0, c + d * qOpt);
+
+        // Wohlfahrtsverlust (DWL) relativ zum sozialen Optimum
+        // Vereinfachtes Dreieck zwischen qPrivate und qOpt anhand sozialer Grenzkosten/Grenznutzen
+        const marginalGapAtPrivate = isNeg
+          ? (c + ext + d * qPrivate) - (a - b * qPrivate)
+          : (a + ext - b * qPrivate) - (c + d * qPrivate);
+
+        const dwl = 0.5 * Math.abs(marginalGapAtPrivate) * Math.abs(qPrivate - qOpt);
+
+        return {
+          a, b, c, d, ext, isNeg, tau,
+          qPrivate, pPrivate, qOpt, pOptDemand, pOptSupply, dwl
+        };
+      }
+
+      function computeMarketPower(p) {
+        // Nachfrage: P(Q) = a - b*Q, mit b = 0.75; Grenzkosten: GK(Q) = 15 + gkSlope * Q
+        const a = p.demandIntercept;
+        const b = 0.75;
+        const gk0 = 15;
+        const gkSlope = p.marginalCostSlope;
+
+        // Vollkommene Konkurrenz: a - b*Q = gk0 + gkSlope*Q
+        const qComp = Math.max(0, (a - gk0) / (b + gkSlope));
+        const pComp = Math.max(0, a - b * qComp);
+
+        // Monopol: MR(Q) = a - 2*b*Q = gk0 + gkSlope*Q
+        const qMono = Math.max(0, (a - gk0) / (2 * b + gkSlope));
+        const pMono = Math.max(0, a - b * qMono);
+        const mrAtMono = Math.max(0, a - 2 * b * qMono);
+        const gkAtMono = gk0 + gkSlope * qMono;
+
+        const isMono = p.marketStructure === "monopoly";
+        const activeQ = isMono ? qMono : qComp;
+        const activeP = isMono ? pMono : pComp;
+
+        const cs = 0.5 * Math.max(0, a - activeP) * activeQ;
+        const ps = isMono
+          ? Math.max(0, (activeP - gk0) * activeQ - 0.5 * gkSlope * activeQ * activeQ)
+          : 0.5 * Math.max(0, activeP - gk0) * activeQ;
+
+        const dwl = isMono
+          ? 0.5 * Math.max(0, pMono - gkAtMono) * Math.max(0, qComp - qMono)
+          : 0;
+
+        return {
+          a, b, gk0, gkSlope, isMono,
+          qComp, pComp, qMono, pMono,
+          mrAtMono, gkAtMono, activeQ, activeP,
+          cs, ps, dwl
+        };
+      }
+
+      function computeScenarioModel(scenarioKey, params) {
+        switch (scenarioKey) {
+          case "supply_demand":
+            return computeSupplyDemand(params);
+          case "elasticity":
+            return computeElasticity(params);
+          case "externalities":
+            return computeExternalities(params);
+          case "market_power":
+            return computeMarketPower(params);
+          default:
+            return computeSupplyDemand(params);
+        }
+      }
+
+      /* =====================================================================
+         4. INTERAKTIVER MARKTGRAPH (RESPONSIVE HTML5 CANVAS)
+         ===================================================================== */
+      function renderChart(scenarioKey, params, model) {
+        const canvas = document.getElementById("marketCanvas");
+        const legendEl = document.getElementById("chartLegend");
+        const badgeEl = document.getElementById("chartBadge");
+        if (!canvas || !legendEl) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const width = Math.max(240, rect.width);
+        const height = Math.max(200, rect.height);
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const pad = { top: 20, right: 22, bottom: 42, left: 48 };
+        const plotW = Math.max(60, width - pad.left - pad.right);
+        const plotH = Math.max(60, height - pad.top - pad.bottom);
+
+        const maxQ = 130;
+        const maxP = 125;
+
+        const toX = (q) => pad.left + (Math.max(0, Math.min(maxQ, q)) / maxQ) * plotW;
+        const toY = (pVal) => pad.top + plotH - (Math.max(0, Math.min(maxP, pVal)) / maxP) * plotH;
+
+        // Dezentes Koordinatengitter
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const yVal = (maxP / 4) * i;
+          const yPx = toY(yVal);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, yPx);
+          ctx.lineTo(pad.left + plotW, yPx);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "600 10.5px Inter, sans-serif";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(Math.round(yVal) + "€", pad.left - 7, yPx);
+        }
+
+        for (let j = 0; j <= 4; j++) {
+          const qVal = (maxQ / 4) * j;
+          const xPx = toX(qVal);
+          ctx.beginPath();
+          ctx.moveTo(xPx, pad.top);
+          ctx.lineTo(xPx, pad.top + plotH);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "600 10.5px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText(Math.round(qVal), xPx, pad.top + plotH + 7);
+        }
+
+        // Achsen
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, pad.top);
+        ctx.lineTo(pad.left, pad.top + plotH);
+        ctx.lineTo(pad.left + plotW, pad.top + plotH);
+        ctx.stroke();
+
+        // Achsenbeschriftung
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Menge (Q)", pad.left + plotW / 2, height - 10);
+
+        ctx.save();
+        ctx.translate(13, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText("Preis (P)", 0, 0);
+        ctx.restore();
+
+        // Hilfsfunktion zum Zeichnen einer Linie P(Q)
+        const drawCurve = (fn, color, dash = [], lineWidth = 2.6) => {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lineWidth;
+          ctx.setLineDash(dash);
+          ctx.beginPath();
+          let started = false;
+          for (let q = 0; q <= maxQ; q += 2) {
+            const pVal = fn(q);
+            if (pVal < 0 || pVal > maxP) {
+              if (started) {
+                ctx.stroke();
+                ctx.beginPath();
+                started = false;
+              }
+              continue;
+            }
+            const x = toX(q);
+            const y = toY(pVal);
+            if (!started) {
+              ctx.moveTo(x, y);
+              started = true;
+            } else {
+              ctx.lineTo(x, y);
+            }
+          }
+          if (started) ctx.stroke();
+          ctx.restore();
+        };
+
+        if (scenarioKey === "supply_demand") {
+          // Konsumentenrente & Produzentenrente bis tradedQ
+          const qT = model.tradedQ;
+          const pM = model.marketP;
+          const pDAtQT = model.a - model.b * qT;
+          const pSAtQT = model.c + model.d * qT;
+
+          // KR
+          ctx.fillStyle = "rgba(37, 99, 235, 0.15)";
+          ctx.beginPath();
+          ctx.moveTo(toX(0), toY(model.a));
+          ctx.lineTo(toX(qT), toY(pDAtQT));
+          ctx.lineTo(toX(qT), toY(pM));
+          ctx.lineTo(toX(0), toY(pM));
+          ctx.closePath();
+          ctx.fill();
+
+          // PR
+          ctx.fillStyle = "rgba(13, 148, 136, 0.15)";
+          ctx.beginPath();
+          ctx.moveTo(toX(0), toY(pM));
+          ctx.lineTo(toX(qT), toY(pM));
+          ctx.lineTo(toX(qT), toY(pSAtQT));
+          ctx.lineTo(toX(0), toY(model.c));
+          ctx.closePath();
+          ctx.fill();
+
+          // Wohlfahrtsverlust (DWL) bei Preisgrenze
+          if (model.regime !== "equilibrium" && model.qStar > qT) {
+            ctx.fillStyle = "rgba(220, 38, 38, 0.24)";
+            ctx.beginPath();
+            ctx.moveTo(toX(qT), toY(pDAtQT));
+            ctx.lineTo(toX(model.qStar), toY(model.pStar));
+            ctx.lineTo(toX(qT), toY(pSAtQT));
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          drawCurve((q) => model.a - model.b * q, "#2563eb", [], 2.7);
+          drawCurve((q) => model.c + model.d * q, "#0d9488", [], 2.7);
+
+          // Gleichgewichtspunkt
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(toX(qT), toY(pM), 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (badgeEl) {
+            badgeEl.textContent =
+              model.regime === "shortage"
+                ? "Höchstpreis / Knappheit"
+                : model.regime === "surplus"
+                ? "Mindestpreis / Überschuss"
+                : "Gleichgewicht";
+          }
+
+          legendEl.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Nachfrage (D)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span>Angebot (S)</span>
+            <span class="legend-item"><span class="legend-box" style="background:rgba(37,99,235,0.25)"></span>Konsumentenrente</span>
+            <span class="legend-item"><span class="legend-box" style="background:rgba(13,148,136,0.25)"></span>Produzentenrente</span>
+            ${model.dwl > 0.5 ? `<span class="legend-item"><span class="legend-box" style="background:rgba(220,38,38,0.32)"></span>Wohlfahrtsverlust</span>` : ""}
+          `;
+        } else if (scenarioKey === "elasticity") {
+          // Umsatz-Rechteck P * Q hervorheben
+          ctx.fillStyle = "rgba(37, 99, 235, 0.16)";
+          ctx.fillRect(
+            toX(0),
+            toY(model.price),
+            Math.max(0, toX(model.quantity) - toX(0)),
+            Math.max(0, toY(0) - toY(model.price))
+          );
+
+          drawCurve((q) => (model.qMax - q) / model.slope, "#2563eb", [], 2.8);
+
+          // Aktueller Punkt (Q, P)
+          ctx.fillStyle = "#1d4ed8";
+          ctx.beginPath();
+          ctx.arc(toX(model.quantity), toY(model.price), 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#64748b";
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(toX(0), toY(model.price));
+          ctx.lineTo(toX(model.quantity), toY(model.price));
+          ctx.lineTo(toX(model.quantity), toY(0));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (badgeEl) {
+            badgeEl.textContent = `|ε_d| = ${model.absElasticity.toFixed(2)}`;
+          }
+
+          legendEl.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Nachfragekurve</span>
+            <span class="legend-item"><span class="legend-box" style="background:rgba(37,99,235,0.25)"></span>Umsatzfläche (P × Q = ${Math.round(model.revenue)} €)</span>
+          `;
+        } else if (scenarioKey === "externalities") {
+          // Nachfrage, MPC, soziale Kurve (MSC / MSB)
+          drawCurve((q) => model.a - model.b * q, "#2563eb", [], 2.5);
+          drawCurve((q) => model.c + model.d * q, "#0d9488", [], 2.5);
+
+          if (model.isNeg) {
+            drawCurve((q) => model.c + model.ext + model.d * q, "#d97706", [5, 4], 2.5);
+          } else {
+            drawCurve((q) => model.a + model.ext - model.b * q, "#d97706", [5, 4], 2.5);
+          }
+
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(toX(model.qPrivate), toY(model.pPrivate), 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (badgeEl) {
+            badgeEl.textContent = `DWL: ${Math.round(model.dwl)} €`;
+          }
+
+          legendEl.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Nachfrage</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span>Private GK (MPC)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#d97706"></span>Soziale Kurve (${model.isNeg ? "MSC" : "MSB"})</span>
+          `;
+        } else if (scenarioKey === "market_power") {
+          // Nachfrage, Grenzerlös MR, Grenzkosten GK
+          drawCurve((q) => model.a - model.b * q, "#2563eb", [], 2.7);
+          drawCurve((q) => model.a - 2 * model.b * q, "#7c3aed", [5, 3], 2.3);
+          drawCurve((q) => model.gk0 + model.gkSlope * q, "#0d9488", [], 2.6);
+
+          ctx.fillStyle = model.isMono ? "#7c3aed" : "#0d9488";
+          ctx.beginPath();
+          ctx.arc(toX(model.activeQ), toY(model.activeP), 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (badgeEl) {
+            badgeEl.textContent = model.isMono ? "Monopol (MR = GK)" : "Konkurrenz (P = GK)";
+          }
+
+          legendEl.innerHTML = `
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Nachfrage (P)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed"></span>Grenzerlös (MR)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span>Grenzkosten (GK)</span>
+          `;
+        }
+
+        ctx.restore();
+      }
+
+      /* =====================================================================
+         5. BILDLICHE VERANSCHAULICHUNG (DYNAMISCHES SVG)
+         ===================================================================== */
+      function renderVisualScene(scenarioKey, params, model) {
+        const svg = document.getElementById("sceneSvg");
+        const caption = document.getElementById("sceneCaption");
+        const badge = document.getElementById("sceneBadge");
+        if (!svg || !caption) return;
+
+        if (scenarioKey === "supply_demand") {
+          const isShortage = model.regime === "shortage";
+          const isSurplus = model.regime === "surplus";
+          if (badge) {
+            badge.textContent = isShortage ? "Knappheit" : isSurplus ? "Überschuss" : "Ausgeglichen";
+          }
+          svg.innerHTML = `
+            <rect x="18" y="20" width="180" height="230" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="108" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Käufer / Nachfrage</text>
+            <text x="108" y="84" text-anchor="middle" font-size="34">${isShortage ? "🏃‍♂️🏃‍♀️" : "🛒"}</text>
+            <text x="108" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+              ${isShortage ? "Hohe Nachfrage bei Deckelpreis" : "Zahlungsbereitschaft aktiv"}
+            </text>
+            <text x="108" y="148" text-anchor="middle" font-size="12" fill="#475569">
+              Preis: ${model.marketP.toFixed(1)} €
+            </text>
+
+            <rect x="222" y="20" width="180" height="230" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="312" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Anbieter / Angebot</text>
+            <text x="312" y="84" text-anchor="middle" font-size="34">${isSurplus ? "📦📦" : "🏭"}</text>
+            <text x="312" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+              ${isSurplus ? "Unverkaufte Ware / Überschuss" : "Gehandelte Menge: " + model.tradedQ.toFixed(1)}
+            </text>
+            <text x="312" y="148" text-anchor="middle" font-size="12" fill="#475569">
+              Gleichgewicht Q*: ${model.qStar.toFixed(1)}
+            </text>
+
+            <rect x="18" y="262" width="384" height="36" rx="10" fill="${
+              isShortage ? "#fee2e2" : isSurplus ? "#fef3c7" : "#dcfce7"
+            }"/>
+            <text x="210" y="285" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">
+              ${
+                isShortage
+                  ? `Nachfragelücke (Knappheit): ${model.shortage.toFixed(1)} Einheiten`
+                  : isSurplus
+                  ? `Angebotsüberschuss: ${model.surplus.toFixed(1)} Einheiten`
+                  : `Markt im Gleichgewicht (P* = ${model.pStar.toFixed(1)} €, Q* = ${model.qStar.toFixed(1)})`
+              }
+            </text>
+          `;
+          caption.textContent = isShortage
+            ? "Ein bindender Höchstpreis unter P* drückt den Preis, lässt aber Nachfrager mehr wünschen als Anbieter liefern."
+            : isSurplus
+            ? "Ein bindender Mindestpreis über P* bremst die Nachfrage und lässt ein unverkauftes Angebot entstehen."
+            : "Bei freiem Preisspiel gleicht sich die angebotene Menge der nachgefragten Menge im Gleichgewicht an.";
+        } else if (scenarioKey === "elasticity") {
+          const isEl = model.regime === "elastic";
+          const isInel = model.regime === "inelastic";
+          if (badge) {
+            badge.textContent = isEl ? "Elastisch (|ε| > 1)" : isInel ? "Unelastisch (|ε| < 1)" : "Einheitselastisch";
+          }
+          svg.innerHTML = `
+            <rect x="24" y="24" width="372" height="175" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="210" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">
+              Gesamtumsatz U = P × Q: ${Math.round(model.revenue)} €
+            </text>
+            <text x="210" y="88" text-anchor="middle" font-size="30">${isEl ? "⚖️↕️" : isInel ? "🔒🛒" : "🎯"}</text>
+            <text x="210" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">
+              Preis P = ${model.price.toFixed(0)} €  ·  Menge Q = ${model.quantity.toFixed(1)} Einh.
+            </text>
+            <text x="210" y="154" text-anchor="middle" font-size="12" fill="#475569">
+              Preiselastizität |ε_d| = ${model.absElasticity.toFixed(2)}  (Optimum ca. ${model.pRevMax.toFixed(0)} €)
+            </text>
+            <rect x="24" y="214" width="372" height="76" rx="12" fill="#eff6ff"/>
+            <text x="210" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">
+              ${
+                isEl
+                  ? "Preiselastisch: Preisänderungen lösen starke Mengenreaktionen aus."
+                  : isInel
+                  ? "Preisunelastisch: Käufer reagieren träge auf Preisänderungen."
+                  : "Nahe am Umsatzmaximum: Mengen- und Preiseffekt halten sich die Waage."
+              }
+            </text>
+            <text x="210" y="266" text-anchor="middle" font-size="11.5" fill="#475569">
+              Maximaler Modellumsatz: ${Math.round(model.maxRevenue)} €
+            </text>
+          `;
+          caption.textContent =
+            "Der Umsatz (P × Q) entspricht der Rechteckfläche unterhalb des Punktes (Q, P) im Marktgraph.";
+        } else if (scenarioKey === "externalities") {
+          if (badge) {
+            badge.textContent = model.isNeg ? "Negativer Effekt" : "Positiver Effekt";
+          }
+          svg.innerHTML = `
+            <rect x="22" y="22" width="180" height="190" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="112" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Privater Markt</text>
+            <text x="112" y="88" text-anchor="middle" font-size="30">${model.isNeg ? "🏭" : "🎓"}</text>
+            <text x="112" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">
+              Menge Q_Privat: ${model.qPrivate.toFixed(1)}
+            </text>
+            <text x="112" y="150" text-anchor="middle" font-size="11.5" fill="#475569">
+              Steuer/Subv.: ${model.tau > 0 ? "+" : ""}${model.tau} €
+            </text>
+
+            <rect x="218" y="22" width="180" height="190" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="308" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Gesellschaft</text>
+            <text x="308" y="88" text-anchor="middle" font-size="30">${model.isNeg ? "🌍💨" : "🌱✨"}</text>
+            <text x="308" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">
+              Optimum Q_Soz: ${model.qOpt.toFixed(1)}
+            </text>
+            <text x="308" y="150" text-anchor="middle" font-size="11.5" fill="#475569">
+              Externer Effekt: ${model.ext} €/Einh.
+            </text>
+
+            <rect x="22" y="226" width="376" height="66" rx="12" fill="${model.dwl > 10 ? "#fef2f2" : "#dcfce7"}"/>
+            <text x="210" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">
+              Wohlfahrtsverlust (DWL): ${Math.round(model.dwl)} €
+            </text>
+            <text x="210" y="276" text-anchor="middle" font-size="11.5" fill="#475569">
+              ${model.dwl > 10 ? "Abweichung zwischen privater und sozial optimaler Menge" : "Nahezu vollständige Internalisierung erreicht"}
+            </text>
+          `;
+          caption.textContent = model.isNeg
+            ? "Externe Kosten belasten Dritte und führen ohne Korrektur zu einer zu hohen Marktmenge."
+            : "Externe Nutzen stiften zusätzlichen gesellschaftlichen Wert und bleiben ohne Förderung oft unternutzt.";
+        } else if (scenarioKey === "market_power") {
+          if (badge) {
+            badge.textContent = model.isMono ? "Monopolmacht" : "Wettbewerb";
+          }
+          svg.innerHTML = `
+            <rect x="24" y="24" width="372" height="175" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="210" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="${model.isMono ? "#6d28d9" : "#0f766e"}">
+              ${model.isMono ? "Einzelner Preissetzer (Monopol)" : "Viele Preisnehmer (Konkurrenz)"}
+            </text>
+            <text x="210" y="90" text-anchor="middle" font-size="32">${model.isMono ? "👑🏢" : "🏪🏪🏪"}</text>
+            <text x="210" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">
+              Preis: ${model.activeP.toFixed(1)} €  ·  Menge: ${model.activeQ.toFixed(1)} Einh.
+            </text>
+            <text x="210" y="156" text-anchor="middle" font-size="12" fill="#475569">
+              Konkurrenz-Referenz: P = ${model.pComp.toFixed(1)} €, Q = ${model.qComp.toFixed(1)}
+            </text>
+
+            <rect x="24" y="214" width="372" height="76" rx="12" fill="${model.isMono ? "#f3e8ff" : "#ecfdf5"}"/>
+            <text x="210" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">
+              KR: ${Math.round(model.cs)} €  ·  PR: ${Math.round(model.ps)} €  ·  DWL: ${Math.round(model.dwl)} €
+            </text>
+            <text x="210" y="266" text-anchor="middle" font-size="11.5" fill="#475569">
+              ${
+                model.isMono
+                  ? "Marktmacht begrenzt Q auf MR = GK und hebt P über das Wettbewerbsniveau."
+                  : "Wettbewerb treibt den Preis an die Grenzkosten und maximiert die Gesamtwohlfahrt."
+              }
+            </text>
+          `;
+          caption.textContent = model.isMono
+            ? "Im Monopol entsteht durch Mengenverknappung ein Wohlfahrtsverlust gegenüber der Konkurrenzlösung."
+            : "In der vollkommenen Konkurrenz orientiert sich die Menge an P = GK ohne strategische Mengenbeschränkung.";
+        }
+      }
+
+      /* =====================================================================
+         6. KENNZAHLEN & DYNAMISCHE ÖKONOMISCHE ERKLÄRUNG
+         ===================================================================== */
+      function renderKpisAndExplanation(scenarioKey, params, model) {
+        const kpiEl = document.getElementById("kpiContainer");
+        const whatEl = document.getElementById("expWhatChanged");
+        const whyEl = document.getElementById("expWhy");
+        const alertEl = document.getElementById("expAlert");
+        if (!kpiEl || !whatEl || !whyEl || !alertEl) return;
+
+        if (scenarioKey === "supply_demand") {
+          kpiEl.innerHTML = `
+            <div class="kpi-card">
+              <span class="kpi-label">Marktpreis</span>
+              <span class="kpi-value">${model.marketP.toFixed(1)} €</span>
+              <span class="kpi-sub">Gleichgewicht P*: ${model.pStar.toFixed(1)} €</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Gehandelte Menge</span>
+              <span class="kpi-value">${model.tradedQ.toFixed(1)}</span>
+              <span class="kpi-sub">Gleichgewicht Q*: ${model.qStar.toFixed(1)}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">KR / PR</span>
+              <span class="kpi-value">${Math.round(model.cs)} € / ${Math.round(model.ps)} €</span>
+              <span class="kpi-sub">Konsumenten- &amp; Produzentenrente</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Wohlfahrtsverlust</span>
+              <span class="kpi-value">${Math.round(model.dwl)} €</span>
+              <span class="kpi-sub">
+                ${model.shortage > 0 ? "Knappheit: " + model.shortage.toFixed(1) : model.surplus > 0 ? "Überschuss: " + model.surplus.toFixed(1) : "Kein Eingriffsdruck"}
+              </span>
+            </div>
+          `;
+
+          whatEl.textContent = `Nachfrage-Verschiebung: ${params.demandShift > 0 ? "+" : ""}${params.demandShift} €, Angebots-Verschiebung: ${params.supplyShift > 0 ? "+" : ""}${params.supplyShift} €. Der Marktpreis liegt bei ${model.marketP.toFixed(1)} € und die gehandelte Menge bei ${model.tradedQ.toFixed(1)} Einheiten.`;
+
+          whyEl.textContent =
+            model.regime === "shortage"
+              ? `Der Höchstpreis (${params.priceControlValue} €) liegt unter dem Gleichgewichtspreis (${model.pStar.toFixed(1)} €). Mehr Käufer wollen kaufen, aber Anbieter begrenzen das Angebot.`
+              : model.regime === "surplus"
+              ? `Der Mindestpreis (${params.priceControlValue} €) liegt über dem Gleichgewichtspreis (${model.pStar.toFixed(1)} €). Anbieter wollen mehr verkaufen, aber die Nachfrage geht zurück.`
+              : "Nachfrage und Angebot bestimmen gemeinsam den Gleichgewichtspreis, bei dem Nachfragemenge und Angebotsmenge übereinstimmen.";
+
+          if (model.dwl > 0.5) {
+            alertEl.className = "exp-alert warning";
+            alertEl.textContent = `Achtung – Wohlfahrtsverlust (Deadweight Loss) von ${Math.round(model.dwl)} €: Vorteilhafte Transaktionen zwischen Käufern und Verkäufern kommen nicht zustande.`;
+          } else {
+            alertEl.className = "exp-alert";
+            alertEl.textContent = `Effiziente Allokation: Die Gesamtwohlfahrt (KR + PR) beträgt aktuell ${Math.round(model.totalWelfare)} € ohne Verzerrung durch Preisgrenzen.`;
+          }
+        } else if (scenarioKey === "elasticity") {
+          kpiEl.innerHTML = `
+            <div class="kpi-card">
+              <span class="kpi-label">Preis (P)</span>
+              <span class="kpi-value">${model.price.toFixed(1)} €</span>
+              <span class="kpi-sub">Umsatz-Optimum ≈ ${model.pRevMax.toFixed(0)} €</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Menge (Q)</span>
+              <span class="kpi-value">${model.quantity.toFixed(1)}</span>
+              <span class="kpi-sub">Basis Q_max: ${model.qMax}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Gesamtumsatz</span>
+              <span class="kpi-value">${Math.round(model.revenue)} €</span>
+              <span class="kpi-sub">Max.: ${Math.round(model.maxRevenue)} €</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Elastizität |ε_d|</span>
+              <span class="kpi-value">${model.absElasticity.toFixed(2)}</span>
+              <span class="kpi-sub">${model.regime === "elastic" ? "Elastisch (> 1)" : model.regime === "inelastic" ? "Unelastisch (< 1)" : "Einheitselastisch"}</span>
+            </div>
+          `;
+
+          whatEl.textContent = `Bei einem Preis von ${model.price.toFixed(1)} € werden ${model.quantity.toFixed(1)} Einheiten nachgefragt; der Umsatz beträgt ${Math.round(model.revenue)} € bei |ε_d| = ${model.absElasticity.toFixed(2)}.`;
+          whyEl.textContent =
+            model.regime === "elastic"
+              ? "Im elastischen Bereich (|ε_d| > 1) reagiert die Menge prozentual stärker auf Preisänderungen als der Preis selbst."
+              : model.regime === "inelastic"
+              ? "Im unelastischen Bereich (|ε_d| < 1) fällt der Mengenrückgang bei einer Preiserhöhung prozentual geringer aus als der Preisanstieg."
+              : "Nahe |ε_d| = 1 gleicht eine prozentuale Preisänderung die entgegengesetzte prozentuale Mengenänderung nahezu aus.";
+
+          alertEl.className = "exp-alert";
+          alertEl.textContent =
+            model.regime === "inelastic"
+              ? "Umsatz-Regel: Im unelastischen Bereich führt eine Preiserhöhung zu einem höheren Gesamtumsatz."
+              : model.regime === "elastic"
+              ? "Umsatz-Regel: Im elastischen Bereich führt eine Preissenkung zu einem höheren Gesamtumsatz."
+              : "Umsatz-Regel: Hier liegt der Gesamtumsatz in der Nähe seines Maximums.";
+        } else if (scenarioKey === "externalities") {
+          kpiEl.innerHTML = `
+            <div class="kpi-card">
+              <span class="kpi-label">Private Menge Q_Privat</span>
+              <span class="kpi-value">${model.qPrivate.toFixed(1)}</span>
+              <span class="kpi-sub">Preis: ${model.pPrivate.toFixed(1)} €</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Soziale Menge Q_Opt</span>
+              <span class="kpi-value">${model.qOpt.toFixed(1)}</span>
+              <span class="kpi-sub">${model.isNeg ? "Negativer Schaden" : "Positiver Nutzen"}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Externer Effekt</span>
+              <span class="kpi-value">${model.ext} €</span>
+              <span class="kpi-sub">pro gehandelter Einheit</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Wohlfahrtsverlust</span>
+              <span class="kpi-value">${Math.round(model.dwl)} €</span>
+              <span class="kpi-sub">Intervention: ${model.tau > 0 ? "+" : ""}${model.tau} €</span>
+            </div>
+          `;
+
+          whatEl.textContent = `Es liegt ein ${model.isNeg ? "negativer" : "positiver"} externer Effekt von ${model.ext} € pro Einheit vor. Die private Menge beträgt ${model.qPrivate.toFixed(1)}, das soziale Optimum liegt bei ${model.qOpt.toFixed(1)}.`;
+          whyEl.textContent = model.isNeg
+            ? "Weil Produzenten ohne Steuer externe Schäden nicht vollständig in ihre Kosten einrechnen, wird oft zu viel produziert."
+            : "Weil der gesellschaftliche Nutzen über den privaten Nutzen hinausgeht, wird ohne Förderung oft zu wenig nachgefragt.";
+
+          alertEl.className = model.dwl > 10 ? "exp-alert warning" : "exp-alert";
+          alertEl.textContent =
+            model.dwl > 10
+              ? `Wohlfahrtsverlust von ${Math.round(model.dwl)} €: Eine passende Pigou-Steuer (bei Schaden) bzw. Subvention (bei Nutzen) kann die Differenz verringern.`
+              : "Die Marktmenge liegt sehr nahe am gesellschaftlichen Optimum – der Wohlfahrtsverlust ist gering.";
+        } else if (scenarioKey === "market_power") {
+          kpiEl.innerHTML = `
+            <div class="kpi-card">
+              <span class="kpi-label">Marktpreis</span>
+              <span class="kpi-value">${model.activeP.toFixed(1)} €</span>
+              <span class="kpi-sub">Konkurrenz: ${model.pComp.toFixed(1)} €</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Marktmenge</span>
+              <span class="kpi-value">${model.activeQ.toFixed(1)}</span>
+              <span class="kpi-sub">Konkurrenz: ${model.qComp.toFixed(1)}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">KR / PR</span>
+              <span class="kpi-value">${Math.round(model.cs)} € / ${Math.round(model.ps)} €</span>
+              <span class="kpi-sub">Rentenverteilung</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Wohlfahrtsverlust</span>
+              <span class="kpi-value">${Math.round(model.dwl)} €</span>
+              <span class="kpi-sub">${model.isMono ? "Monopol-DWL" : "Effizientes Gleichgewicht"}</span>
+            </div>
+          `;
+
+          whatEl.textContent = `Aktive Marktform: ${model.isMono ? "Monopol" : "Vollkommene Konkurrenz"}. Es werden ${model.activeQ.toFixed(1)} Einheiten zum Preis von ${model.activeP.toFixed(1)} € gehandelt.`;
+          whyEl.textContent = model.isMono
+            ? `Der Monopolist setzt die Menge dort fest, wo Grenzerlös (MR = ${model.mrAtMono.toFixed(1)} €) und Grenzkosten (GK = ${model.gkAtMono.toFixed(1)} €) übereinstimmen, verlangt aber den höheren Preis auf der Nachfragekurve.`
+            : "Unter vollkommener Konkurrenz orientiert sich die Angebotsmenge an Preis = Grenzkosten ohne strategische Mengenverknappung.";
+
+          alertEl.className = model.dwl > 10 ? "exp-alert warning" : "exp-alert";
+          alertEl.textContent = model.isMono
+            ? `Durch den Monopolpreisaufschlag entsteht ein Wohlfahrtsverlust von ${Math.round(model.dwl)} € gegenüber der Konkurrenzmenge.`
+            : "In der vollkommenen Konkurrenz wird die volle potenzielle Rente aus Konsumenten- und Produzentenrente ausgeschöpft.";
+        }
+      }
+
+      /* =====================================================================
+         7. UI-STEUERUNG, REGLER-RENDERING, AUFGABEN & QUIZ
+         ===================================================================== */
+      function getScenarioTaskCount(scenarioKey) {
+        const tasks = SCENARIO_TASKS[scenarioKey] || [];
+        const solved = tasks.filter((t) => state.taskProgress[t.id]?.solved).length;
+        return { solved, total: tasks.length };
+      }
+
+      function getTotalTaskCount() {
+        let solved = 0;
+        let total = 0;
+        Object.keys(SCENARIO_TASKS).forEach((key) => {
+          const c = getScenarioTaskCount(key);
+          solved += c.solved;
+          total += c.total;
+        });
+        return { solved, total };
+      }
+
+      function renderTasksForScenario(scenarioKey) {
+        const gridEl = document.getElementById("tasksGrid");
+        const badgeEl = document.getElementById("taskProgressBadge");
+        if (!gridEl || !badgeEl) return;
+
+        const tasks = SCENARIO_TASKS[scenarioKey] || [];
+        const scenCount = getScenarioTaskCount(scenarioKey);
+        const allCount = getTotalTaskCount();
+        badgeEl.textContent = `Szenario: ${scenCount.solved} / ${scenCount.total} gelöst  |  Gesamt: ${allCount.solved} / ${allCount.total}`;
+
+        gridEl.innerHTML = "";
+        const p = state.params[scenarioKey];
+        const model = computeScenarioModel(scenarioKey, p);
+
+        tasks.forEach((task) => {
+          const prog = state.taskProgress[task.id] || {
+            solved: false,
+            feedback: null,
+            choiceIndex: null,
+            showSol: false
+          };
+
+          const card = document.createElement("article");
+          card.className = `task-card${prog.solved ? " is-solved" : ""}`;
+
+          const diffClass =
+            task.difficulty === "Grundlagen"
+              ? "grundlagen"
+              : task.difficulty === "Analyse"
+              ? "analyse"
+              : "transfer";
+
+          let choicesHtml = "";
+          if (Array.isArray(task.choices)) {
+            choicesHtml = `
+              <div class="task-choice-list" role="group" aria-label="Antwortauswahl zur Aufgabe">
+                ${task.choices
+                  .map(
+                    (cText, idx) => `
+                  <button
+                    type="button"
+                    class="task-choice-btn"
+                    data-task-id="${task.id}"
+                    data-choice-idx="${idx}"
+                    aria-pressed="${String(prog.choiceIndex === idx)}"
+                  >
+                    ${cText}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            `;
+          }
+
+          const showSolutionBox = state.lecturerOpen || state.showAllSolutions || prog.showSol;
+
+          card.innerHTML = `
+            <div>
+              <div class="task-meta">
+                <span class="diff-badge ${diffClass}">${task.difficulty}</span>
+                <span class="task-status-tag">${prog.solved ? "✓ Gelöst" : "Offen"}</span>
+              </div>
+              <h4 class="task-title">${task.title}</h4>
+              <p class="task-prompt">${task.prompt}</p>
+              ${choicesHtml}
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="task-actions">
+                <button type="button" class="btn-primary-sm" data-action="check" data-task-id="${task.id}">
+                  Lösung prüfen
+                </button>
+                ${
+                  task.demoParams
+                    ? `<button type="button" class="btn-secondary-sm" data-action="demo" data-task-id="${task.id}">
+                        Im Labor einstellen
+                      </button>`
+                    : ""
+                }
+                <button type="button" class="btn-secondary-sm" data-action="sol" data-task-id="${task.id}">
+                  ${prog.showSol ? "Hinweis ausblenden" : "Lösung / Hinweis"}
+                </button>
+              </div>
+
+              ${
+                prog.feedback
+                  ? `<div class="task-feedback ${prog.feedback.type}">${prog.feedback.msg}</div>`
+                  : ""
+              }
+
+              ${
+                showSolutionBox
+                  ? `<div class="task-feedback solution"><strong>Musterlösung / Hinweis:</strong> ${task.solutionText}</div>`
+                  : ""
+              }
+            </div>
+          `;
+
+          card.querySelectorAll(".task-choice-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = parseInt(btn.getAttribute("data-choice-idx"), 10);
+              state.taskProgress[task.id] = {
+                ...prog,
+                choiceIndex: idx
+              };
+              renderTasksForScenario(scenarioKey);
+            });
+          });
+
+          card.querySelectorAll("button[data-action]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const action = btn.getAttribute("data-action");
+              const curProg = state.taskProgress[task.id] || {
+                solved: false,
+                feedback: null,
+                choiceIndex: null,
+                showSol: false
+              };
+
+              if (action === "check") {
+                const res = task.check(state.params[scenarioKey], model, {
+                  choiceIndex: curProg.choiceIndex
+                });
+                state.taskProgress[task.id] = {
+                  ...curProg,
+                  solved: curProg.solved || Boolean(res.ok),
+                  feedback: { type: res.type, msg: res.msg }
+                };
+                renderTasksForScenario(scenarioKey);
+              } else if (action === "demo" && task.demoParams) {
+                state.params[scenarioKey] = {
+                  ...SCENARIOS[scenarioKey].defaults,
+                  ...task.demoParams
+                };
+                renderControlsForScenario(scenarioKey);
+                updateWorkspace();
+              } else if (action === "sol") {
+                state.taskProgress[task.id] = {
+                  ...curProg,
+                  showSol: !curProg.showSol
+                };
+                renderTasksForScenario(scenarioKey);
+              }
+            });
+          });
+
+          gridEl.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         7B. SELBSTTEST-QUIZ RENDERING & AUSWERTUNG
+         ===================================================================== */
+      function getFilteredQuizQuestions() {
+        const mapById = new Map(QUIZ_QUESTIONS.map((q) => [q.id, q]));
+        const ordered = state.quizOrder.map((id) => mapById.get(id)).filter(Boolean);
+
+        if (Array.isArray(state.quizWrongOnlyIds)) {
+          const wrongSet = new Set(state.quizWrongOnlyIds);
+          return ordered.filter((q) => wrongSet.has(q.id));
+        }
+
+        if (state.quizFilter === "all") return ordered;
+        return ordered.filter((q) => q.topic === state.quizFilter);
+      }
+
+      function renderQuiz() {
+        const listEl = document.getElementById("quizQuestionsList");
+        const summaryBox = document.getElementById("quizSummaryBox");
+        const scoreBadge = document.getElementById("quizScoreBadge");
+        const retryWrongBtn = document.getElementById("retryWrongBtn");
+        if (!listEl || !summaryBox || !scoreBadge) return;
+
+        document.querySelectorAll(".filter-chip").forEach((chip) => {
+          const f = chip.getAttribute("data-quiz-filter");
+          chip.setAttribute("aria-pressed", String(!state.quizWrongOnlyIds && state.quizFilter === f));
+        });
+
+        const visibleQuestions = getFilteredQuizQuestions();
+        const answeredCount = visibleQuestions.filter(
+          (q) => state.quizAnswers[q.id] !== undefined
+        ).length;
+        const correctCount = visibleQuestions.filter(
+          (q) => state.quizAnswers[q.id] === q.correctIndex
+        ).length;
+
+        scoreBadge.textContent = `Richtig: ${correctCount} / ${visibleQuestions.length} (Beantwortet: ${answeredCount})`;
+
+        const anyWrongIds = QUIZ_QUESTIONS.filter(
+          (q) => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.correctIndex
+        ).map((q) => q.id);
+
+        if (retryWrongBtn) {
+          retryWrongBtn.style.display = anyWrongIds.length > 0 ? "inline-flex" : "none";
+        }
+
+        if (visibleQuestions.length > 0 && answeredCount === visibleQuestions.length) {
+          const pct = Math.round((correctCount / visibleQuestions.length) * 100);
+          const topics = [
+            { key: "supply_demand", label: "Angebot & Nachfrage" },
+            { key: "elasticity", label: "Elastizität" },
+            { key: "externalities", label: "Externalitäten" },
+            { key: "market_power", label: "Konkurrenz vs. Monopol" }
+          ];
+
+          const breakdownHtml = topics
+            .map((t) => {
+              const tQs = visibleQuestions.filter((q) => q.topic === t.key);
+              if (tQs.length === 0) return "";
+              const tCorr = tQs.filter((q) => state.quizAnswers[q.id] === q.correctIndex).length;
+              return `
+                <div class="breakdown-item">
+                  <strong style="font-size: 0.82rem; color: var(--text-secondary); display: block;">${t.label}</strong>
+                  <span style="font-size: 1.02rem; font-weight: 800; color: var(--text-main);">${tCorr} / ${tQs.length} richtig</span>
+                </div>
+              `;
+            })
+            .join("");
+
+          summaryBox.innerHTML = `
+            <div class="quiz-summary-card">
+              <h3 style="margin: 0 0 6px; font-size: 1.1rem; color: #4c1d95;">
+                Gesamtauswertung: ${correctCount} von ${visibleQuestions.length} Punkten (${pct} %)
+              </h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+                ${
+                  pct >= 80
+                    ? "Hervorragende Leistung! Sie wenden mikroökonomische Zusammenhänge sicher an."
+                    : pct >= 50
+                    ? "Gute Basis! Schauen Sie sich die Begründungen bei abweichenden Antworten an und testen Sie die Zusammenhänge im Labor."
+                    : "Nutzen Sie die Szenario-Regler und die Erklärungen unten, um die Wirkungsrichtungen Schritt für Schritt zu festigen."
+                }
+              </p>
+              <div class="quiz-breakdown-grid">${breakdownHtml}</div>
+            </div>
+          `;
+        } else {
+          summaryBox.innerHTML = "";
+        }
+
+        listEl.innerHTML = "";
+        visibleQuestions.forEach((q, idx) => {
+          const chosen = state.quizAnswers[q.id];
+          const isAnswered = chosen !== undefined;
+          const isCorrect = chosen === q.correctIndex;
+
+          const card = document.createElement("article");
+          card.className = "quiz-question-card";
+
+          const optionsHtml = q.options
+            .map((optText, optIdx) => {
+              let cls = "quiz-option-btn";
+              if (isAnswered) {
+                if (optIdx === q.correctIndex) cls += " correct";
+                else if (optIdx === chosen) cls += " incorrect";
+              }
+              return `
+                <button
+                  type="button"
+                  class="${cls}"
+                  data-qid="${q.id}"
+                  data-oidx="${optIdx}"
+                  ${isAnswered ? "disabled" : ""}
+                >
+                  <span>${String.fromCharCode(65 + optIdx)}.</span>
+                  <span>${optText}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          card.innerHTML = `
+            <div class="quiz-q-header">
+              <span class="quiz-q-topic">${q.topicLabel} · ${q.type}</span>
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Frage ${idx + 1} von ${visibleQuestions.length}</span>
+            </div>
+            <h4 class="quiz-q-text">${q.question}</h4>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${
+              isAnswered
+                ? `<div class="quiz-explanation">
+                    <strong style="color: ${isCorrect ? "#15803d" : "#b91c1c"};">
+                      ${isCorrect ? "✓ Richtig beantwortet" : "✕ Nicht ganz – richtige Antwort: " + String.fromCharCode(65 + q.correctIndex)}
+                    </strong>
+                    <p style="margin: 6px 0 0;">${q.explanation}</p>
+                  </div>`
+                : ""
+            }
+          `;
+
+          card.querySelectorAll(".quiz-option-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const qid = btn.getAttribute("data-qid");
+              const oidx = parseInt(btn.getAttribute("data-oidx"), 10);
+              state.quizAnswers[qid] = oidx;
+              renderQuiz();
+            });
+          });
+
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderControlsForScenario(scenarioKey) {
+        const container = document.getElementById("controlsContainer");
+        if (!container) return;
+
+        const scenario = SCENARIOS[scenarioKey];
+        const currentParams = state.params[scenarioKey];
+        container.innerHTML = "";
+
+        scenario.controls.forEach((ctrl) => {
+          const item = document.createElement("div");
+          item.className = "control-item" + (state.lastChangedKey === ctrl.key ? " is-highlighted" : "");
+
+          if (ctrl.type === "range") {
+            const val = currentParams[ctrl.key];
+            const formattedVal =
+              (val > 0 && ctrl.min < 0 ? "+" : "") +
+              (Number.isInteger(ctrl.step) ? val : Number(val).toFixed(1)) +
+              ctrl.unit;
+
+            item.innerHTML = `
+              <div class="control-top">
+                <label class="control-label" for="ctrl-${ctrl.key}">${ctrl.label}</label>
+                <span class="control-value" id="val-${ctrl.key}">${formattedVal}</span>
+              </div>
+              <p class="control-help">${ctrl.help}</p>
+              <input
+                type="range"
+                id="ctrl-${ctrl.key}"
+                min="${ctrl.min}"
+                max="${ctrl.max}"
+                step="${ctrl.step}"
+                value="${val}"
+              />
+            `;
+
+            const input = item.querySelector("input");
+            input.addEventListener("input", () => {
+              const numVal = parseFloat(input.value);
+              state.params[scenarioKey][ctrl.key] = numVal;
+              state.lastChangedKey = ctrl.key;
+              updateWorkspace();
+            });
+          } else if (ctrl.type === "segmented") {
+            const activeVal = currentParams[ctrl.key];
+            const buttonsHtml = ctrl.options
+              .map(
+                (opt) => `
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-val="${opt.value}"
+                  aria-pressed="${String(activeVal === opt.value)}"
+                >
+                  ${opt.label}
+                </button>
+              `
+              )
+              .join("");
+
+            item.innerHTML = `
+              <div class="control-top">
+                <span class="control-label">${ctrl.label}</span>
+              </div>
+              <p class="control-help">${ctrl.help}</p>
+              <div class="segmented-group${ctrl.twoCol ? " two-col" : ""}" role="group" aria-label="${ctrl.label}">
+                ${buttonsHtml}
+              </div>
+            `;
+
+            item.querySelectorAll(".seg-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                state.params[scenarioKey][ctrl.key] = btn.getAttribute("data-val");
+                state.lastChangedKey = ctrl.key;
+                renderControlsForScenario(scenarioKey);
+                updateWorkspace();
+              });
+            });
+          }
+
+          container.appendChild(item);
+        });
+      }
+
+      function renderLecturerPrompts(scenarioKey) {
+        const listEl = document.getElementById("lecturerPromptsList");
+        if (!listEl) return;
+        const prompts = SCENARIOS[scenarioKey]?.prompts || [];
+        listEl.innerHTML = prompts.map((txt) => `<li>${txt}</li>`).join("");
+      }
+
+      function updateWorkspace() {
+        const key = state.activeScenario;
+        const labEl = document.getElementById("labWorkspace");
+        const quizEl = document.getElementById("quizSection");
+
+        document.querySelectorAll(".scenario-tab").forEach((tab) => {
+          const isSelected = tab.getAttribute("data-scenario") === key;
+          tab.setAttribute("aria-selected", String(isSelected));
+        });
+
+        if (key === "quiz") {
+          if (labEl) labEl.style.display = "none";
+          if (quizEl) quizEl.classList.add("is-active");
+          renderQuiz();
+          return;
+        }
+
+        if (labEl) labEl.style.display = "block";
+        if (quizEl) quizEl.classList.remove("is-active");
+
+        const scenario = SCENARIOS[key];
+        const p = state.params[key];
+
+        document.getElementById("scenarioHeading").textContent = scenario.title;
+        document.getElementById("scenarioDescription").textContent = scenario.description;
+        document.getElementById("scenarioFormula").textContent = scenario.formula;
+
+        renderLecturerPrompts(key);
+
+        const model = computeScenarioModel(key, p);
+        renderChart(key, p, model);
+        renderVisualScene(key, p, model);
+        renderKpisAndExplanation(key, p, model);
+        renderTasksForScenario(key);
+      }
+
+      function selectScenario(scenarioKey) {
+        if (scenarioKey === "quiz") {
+          state.activeScenario = "quiz";
+          updateWorkspace();
+          return;
+        }
+        if (!SCENARIOS[scenarioKey]) return;
+        state.activeScenario = scenarioKey;
+        renderControlsForScenario(scenarioKey);
+        updateWorkspace();
+      }
+
+      function initEvents() {
+        document.querySelectorAll(".scenario-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            selectScenario(tab.getAttribute("data-scenario"));
+          });
+        });
+
+        const lecturerBtn = document.getElementById("lecturerToggleBtn");
+        const lecturerPanel = document.getElementById("lecturerPanel");
+        lecturerBtn.addEventListener("click", () => {
+          state.lecturerOpen = !state.lecturerOpen;
+          lecturerBtn.setAttribute("aria-pressed", String(state.lecturerOpen));
+          lecturerPanel.classList.toggle("is-open", state.lecturerOpen);
+          if (state.activeScenario !== "quiz") {
+            renderTasksForScenario(state.activeScenario);
+          }
+        });
+
+        const toggleSolBtn = document.getElementById("toggleAllSolutionsBtn");
+        if (toggleSolBtn) {
+          toggleSolBtn.addEventListener("click", () => {
+            state.showAllSolutions = !state.showAllSolutions;
+            toggleSolBtn.setAttribute("aria-pressed", String(state.showAllSolutions));
+            toggleSolBtn.textContent = state.showAllSolutions
+              ? "🔒 Musterlösungen ausblenden"
+              : "🔓 Musterlösungen für Aufgaben anzeigen";
+            if (state.activeScenario !== "quiz") {
+              renderTasksForScenario(state.activeScenario);
+            }
+          });
+        }
+
+        document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const presetKey = btn.getAttribute("data-preset");
+            const preset = PRESETS[presetKey];
+            if (!preset) return;
+            state.params[preset.scenario] = {
+              ...SCENARIOS[preset.scenario].defaults,
+              ...preset.params
+            };
+            selectScenario(preset.scenario);
+          });
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", () => {
+          if (state.activeScenario === "quiz") {
+            state.quizAnswers = {};
+            state.quizWrongOnlyIds = null;
+            renderQuiz();
+            return;
+          }
+          const key = state.activeScenario;
+          state.params[key] = { ...SCENARIOS[key].defaults };
+          renderControlsForScenario(key);
+          updateWorkspace();
+        });
+
+        document.querySelectorAll(".filter-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            state.quizWrongOnlyIds = null;
+            state.quizFilter = chip.getAttribute("data-quiz-filter");
+            renderQuiz();
+          });
+        });
+
+        const shuffleBtn = document.getElementById("shuffleQuizBtn");
+        if (shuffleBtn) {
+          shuffleBtn.addEventListener("click", () => {
+            state.quizWrongOnlyIds = null;
+            state.quizAnswers = {};
+            const ids = QUIZ_QUESTIONS.map((q) => q.id);
+            for (let i = ids.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [ids[i], ids[j]] = [ids[j], ids[i]];
+            }
+            state.quizOrder = ids;
+            renderQuiz();
+          });
+        }
+
+        const retryWrongBtn = document.getElementById("retryWrongBtn");
+        if (retryWrongBtn) {
+          retryWrongBtn.addEventListener("click", () => {
+            const wrongIds = QUIZ_QUESTIONS.filter(
+              (q) => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.correctIndex
+            ).map((q) => q.id);
+            wrongIds.forEach((id) => {
+              delete state.quizAnswers[id];
+            });
+            state.quizWrongOnlyIds = wrongIds;
+            renderQuiz();
+          });
+        }
+
+        window.addEventListener("resize", () => {
+          if (state.activeScenario !== "quiz") {
+            const key = state.activeScenario;
+            const model = computeScenarioModel(key, state.params[key]);
+            renderChart(key, state.params[key], model);
+          }
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        initEvents();
+        renderControlsForScenario(state.activeScenario);
+        updateWorkspace();
+      });
+    })();
+  </script>
+</body>
+</html>
